@@ -6,23 +6,23 @@ Static Astro 7 pages, Tailwind CSS 4, native Astro components, Lucide SVG icons,
 
 ## Development
 
-Use the Node version recorded in `.nvmrc` (currently 22.23.4):
+Requires Node.js 24 (`.nvmrc`) and pnpm (`corepack enable`):
 
 ```sh
 nvm install
 nvm use
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open `http://localhost:4321`. To build and preview production output:
 
 ```sh
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
-Use `npx astro dev stop` or `npx astro preview stop` to stop a background server. Automated checks use `--ignore-lock` to run independent foreground servers.
+Use `pnpm astro dev stop` or `pnpm astro preview stop` to stop a background server. Automated checks use `--ignore-lock` to run independent foreground servers.
 
 ## Content and components
 
@@ -38,7 +38,7 @@ Language links and all content work without JavaScript. The enhanced selector pr
 
 ## Optional analytics
 
-Set `PUBLIC_GTAG_ID` to a GA4 measurement ID, such as `G-XXXXXXXXXX`, in the hosting environment or a local `.env` file. This enables Google Analytics through Partytown. When unset, no analytics scripts or Partytown runtime are emitted.
+Set `PUBLIC_GTAG_ID` to a GA4 measurement ID, such as `G-XXXXXXXXXX`, as a GitHub Actions variable or in a local `.env` file. This enables Google Analytics through Partytown. When unset, no analytics scripts or Partytown runtime are emitted.
 
 The analytics build test uses a placeholder ID and sends no analytics requests.
 
@@ -47,13 +47,13 @@ The analytics build test uses a placeholder ID and sends no analytics requests.
 Install the test browser once:
 
 ```sh
-npx playwright install chromium
+pnpm exec playwright install chromium
 ```
 
 Then run:
 
 ```sh
-npm run verify
+pnpm verify
 ```
 
 This runs type/content checks, formatting, a production build, browser/accessibility tests, an analytics-enabled build check, and mobile Lighthouse audits for both languages. Lighthouse targets at least 95 in performance, accessibility, best practices, and SEO. Results depend on the machine and should be investigated when they fail.
@@ -61,16 +61,16 @@ This runs type/content checks, formatting, a production build, browser/accessibi
 Individual commands:
 
 ```sh
-npm run check
-npm run format:check
-npm run build
-npm test
-npm run check:analytics
-npm run audit:lighthouse
-npm run audit:prod
+pnpm check
+pnpm format:check
+pnpm build
+pnpm test
+pnpm check:analytics
+pnpm audit:lighthouse
+pnpm audit:prod
 ```
 
-`npm run format` applies formatting. Browser checks use port 4322; Lighthouse uses port 4323. Keep `PUBLIC_GTAG_ID` unset for the normal browser/performance checks. `CHROME_PATH` can override Lighthouse's browser executable.
+`pnpm format` applies formatting. Browser checks use port 4322; Lighthouse uses port 4323. Keep `PUBLIC_GTAG_ID` unset for the normal browser/performance checks. `CHROME_PATH` can override Lighthouse's browser executable.
 
 GitHub Actions runs the same verification on pull requests and pushes to `main`, saving browser screenshots/traces and Lighthouse JSON reports. Local results are in `test-results/`, `playwright-report/`, and `output/lighthouse/` and are excluded from Git.
 
@@ -93,7 +93,18 @@ These dependencies belong to the local/CI audit tool and are not shipped in the 
 
 ## Deployment
 
-AWS Amplify reads `.nvmrc`, runs `npm ci`, builds the site, and publishes `dist/`. GitHub Actions runs verification checks on pull requests and pushes to `main`.
+The site is static files on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)
+(free plan), set up in [`wrangler.jsonc`](wrangler.jsonc) and deployed by the `publish`
+workflow with `wrangler deploy` on every push to `main`. Response headers are in
+[`public/_headers`](public/_headers). `mickschroeder.com` has a placeholder DNS record
+and a Cloudflare redirect rule that sends it to `www`, keeping the path and query.
+Cloudflare keeps earlier versions; roll back with `pnpm exec wrangler rollback`.
+
+GitHub needs the `CLOUDFLARE_API_TOKEN` (from the **Edit Cloudflare Workers** template)
+and `CLOUDFLARE_ACCOUNT_ID` secrets, and optionally the `PUBLIC_GTAG_ID` variable.
+To try the built site locally on Cloudflare's runtime: `pnpm build && pnpm exec wrangler dev`.
+
+The `verify` workflow runs the checks on pull requests and pushes to `main`.
 
 ## License
 

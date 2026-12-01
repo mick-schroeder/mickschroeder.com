@@ -14,8 +14,8 @@
     "format:check": "prettier --check .",
     "test": "playwright test",
     "test:browser": "playwright test",
-    "audit:prod": "npm audit --omit=dev",
-    "verify": "npm run check && npm run format:check && npm run build && npm test && npm run check:analytics && npm run audit:lighthouse",
+    "audit:prod": "pnpm audit --prod",
+    "verify": "pnpm check && pnpm format:check && pnpm build && npm test && pnpm check:analytics && pnpm audit:lighthouse",
     "prebuild": "node scripts/check-content.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
     "audit:lighthouse": "node scripts/check-lighthouse.mjs"
@@ -39,14 +39,11 @@
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "wrangler": "^4.169.1"
   },
   "engines": {
-    "node": ">=22.23.4 <23"
+    "node": ">=22.18"
   },
-  "allowScripts": {
-    "sharp": true,
-    "esbuild": true,
-    "fsevents": false
-  }
+  "packageManager": "pnpm@12.18.0"
 }

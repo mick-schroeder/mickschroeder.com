@@ -27,3 +27,4 @@ pnpm-debug.log*
 output/
 test-results/
 playwright-report/
+.wrangler/
