@@ -5,6 +5,7 @@
     "repo": "https://github.com/mick-schroeder/cite.mickschroeder.com",
     "language": "JavaScript",
     "title": "Citation Generator",
+    "tagline": "Citations and bibliographies, fast",
     "description": "Bogearraí saor in aisce agus foinse oscailte a mholann lua citithe go huathoibríoch agus a chuidíonn le hinsint fhoinsí a scríobh.",
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
@@ -17,7 +18,8 @@
         "label": "Cód foinse",
         "url": "https://github.com/mick-schroeder/cite.mickschroeder.com"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://potatogame.mickschroeder.com",
@@ -25,6 +27,7 @@
     "repo": "https://github.com/mick-schroeder/potatogame",
     "language": "Swift",
     "title": "Potato Game",
+    "tagline": "An emoji merging puzzle",
     "description": "Is cluiche puzail cumaisc emoji bunaithe ar dhomhantarraingt é Potato Game do iOS agus macOS.",
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
@@ -41,12 +44,14 @@
         "label": "App Store",
         "url": "https://apps.apple.com/us/app/potato-game/id6477922776"
       }
-    ]
+    ],
+    "group": "fun"
   },
   {
     "slug": "https://github.com/mick-schroeder/RxShortages",
     "repo": "https://github.com/mick-schroeder/RxShortages",
     "title": "RxShortages",
+    "tagline": "Drug shortage information",
     "description": "Aip ilardáin foinse oscailte do ghannchuidí cógais.",
     "icon": "icon-rxshortages.png",
     "screenshot": "screenshot-rxshortages.png",
@@ -55,12 +60,14 @@
         "label": "Cód foinse",
         "url": "https://github.com/mick-schroeder/RxShortages"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "repo": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "title": "Foclóir Litrithe Leighis",
+    "tagline": "Medical terms for Word",
     "description": "Foclóir litrithe saor in aisce le téarmaí leighis do Microsoft Word / Office.",
     "icon": "icon-spell.png",
     "screenshot": "screenshot-spell.png",
@@ -69,7 +76,8 @@
         "label": "Íoslódáil",
         "url": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://news.mickschroeder.com",
@@ -77,6 +85,7 @@
     "repo": "https://github.com/mick-schroeder/news.mickschroeder.com",
     "language": "JavaScript",
     "title": "Shuffle Nuachta",
+    "tagline": "A random great news site",
     "description": "\"🔀 Shuffle\" le suíomhanna gréasáin is fearr agus is mó tionchair, curtha in eagar ag AI.",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
@@ -85,7 +94,8 @@
         "label": "Bain triail as",
         "url": "https://news.mickschroeder.com"
       }
-    ]
+    ],
+    "group": "fun"
   },
   {
     "slug": "https://movies.mickschroeder.com",
@@ -93,6 +103,7 @@
     "repo": "https://github.com/mick-schroeder/movies.mickschroeder.com",
     "language": "TypeScript",
     "title": "Best Pictures",
+    "tagline": "The year’s best movies, ranked nightly",
     "description": "Na scannáin is fearr ón 12 mhí atá caite, rangaithe gach oíche ag criticeoir AI.",
     "icon": "icon-movies.png",
     "screenshot": "screenshot-movies.png",
@@ -105,26 +116,7 @@
         "label": "Cód foinse",
         "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
       }
-    ]
-  },
-  {
-    "slug": "https://github.com/mick-schroeder/mickschroeder.com",
-    "repo": "https://github.com/mick-schroeder/mickschroeder.com",
-    "homepage": "https://www.mickschroeder.com/",
-    "language": "JavaScript",
-    "title": "mickschroeder.com",
-    "description": "Féach cód foinse an tsuímh ghréasáin seo.",
-    "icon": "icon-mickschroeder.png",
-    "screenshot": "screenshot-mickschroeder.png",
-    "links": [
-      {
-        "label": "Bain triail as",
-        "url": "https://www.mickschroeder.com"
-      },
-      {
-        "label": "Cód foinse",
-        "url": "https://github.com/mick-schroeder/mickschroeder.com"
-      }
-    ]
+    ],
+    "group": "fun"
   }
 ]

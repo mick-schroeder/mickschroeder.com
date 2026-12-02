@@ -1,7 +1,7 @@
 ---
 import HomePage from "@/components/HomePage.astro"
 import MainLayout from "@/layouts/main.astro"
-import { siteConfig } from "@/config/site"
+import { linkedinUrl, siteConfig } from "@/config/site"
 import type { Language } from "@/i18n/config"
 import { getDictionary } from "@/i18n/config"
 import { getProjects } from "@/data/projects"
@@ -16,11 +16,7 @@ const dict = getDictionary(lang)
 const projects = getProjects(lang)
 const socials = getSocials(lang)
 const pathname = Astro.url.pathname
-const jsonLd = buildSoftwareSourceCodeJsonLd(
-  projects,
-  siteConfig.siteUrl,
-  siteConfig.person.fullName || siteConfig.author
-)
+const jsonLd = buildSoftwareSourceCodeJsonLd(projects, siteConfig.siteUrl)
 ---
 
 <MainLayout lang={lang} dict={dict} pathname={pathname} jsonLd={jsonLd} bare>
@@ -29,6 +25,8 @@ const jsonLd = buildSoftwareSourceCodeJsonLd(
     projects={projects}
     socials={socials}
     email={siteConfig.social.email}
+    supportEmail={siteConfig.social.support}
+    founderUrl={linkedinUrl}
     lang={lang}
     pathname={pathname}
   />

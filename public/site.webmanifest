@@ -1,7 +1,7 @@
 {
-  "name": "Mick Schroeder",
-  "short_name": "Schroeder",
-  "description": "Mick Schroeder \u2014 Indie software developer and pharmacist.",
+  "name": "mick schroeder",
+  "short_name": "schroeder",
+  "description": "An indie software company making apps for healthcare, research and fun.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

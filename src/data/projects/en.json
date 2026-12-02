@@ -5,7 +5,8 @@
     "repo": "https://github.com/mick-schroeder/cite.mickschroeder.com",
     "language": "JavaScript",
     "title": "Citation Generator",
-    "description": "Free and open source software that automatically suggests citations and helps write a bibliography for you.",
+    "tagline": "Citations and bibliographies, fast",
+    "description": "Paste a link, DOI or ISBN and get a formatted citation, then build a bibliography. Free and open source.",
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
     "links": [
@@ -17,7 +18,8 @@
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/cite.mickschroeder.com"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://potatogame.mickschroeder.com",
@@ -25,7 +27,8 @@
     "repo": "https://github.com/mick-schroeder/potatogame",
     "language": "Swift",
     "title": "Potato Game",
-    "description": "Potato Game is a gravity based emoji merging puzzle for iOS and macOS.",
+    "tagline": "An emoji merging puzzle",
+    "description": "A gravity-based emoji merging puzzle for iPhone, iPad and Mac.",
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
     "links": [
@@ -41,13 +44,15 @@
         "label": "App Store",
         "url": "https://apps.apple.com/us/app/potato-game/id6477922776"
       }
-    ]
+    ],
+    "group": "fun"
   },
   {
     "slug": "https://github.com/mick-schroeder/RxShortages",
     "repo": "https://github.com/mick-schroeder/RxShortages",
     "title": "RxShortages",
-    "description": "RxShortages was an open-source cross-platform mobile application for health care professionals providing information about drug shortages.",
+    "tagline": "Drug shortage information",
+    "description": "A cross-platform mobile app that gave health care professionals information about drug shortages.",
     "icon": "icon-rxshortages.png",
     "screenshot": "screenshot-rxshortages.png",
     "links": [
@@ -55,13 +60,15 @@
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/RxShortages"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "repo": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "title": "Medical Spelling Dictionary",
-    "description": "Free Spelling dictionary containing medical terms for Microsoft Word / Office.",
+    "tagline": "Medical terms for Word",
+    "description": "A free spelling dictionary of medical terms for Microsoft Word and Office.",
     "icon": "icon-spell.png",
     "screenshot": "screenshot-spell.png",
     "links": [
@@ -69,7 +76,8 @@
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary"
       }
-    ]
+    ],
+    "group": "health"
   },
   {
     "slug": "https://news.mickschroeder.com",
@@ -77,7 +85,8 @@
     "repo": "https://github.com/mick-schroeder/news.mickschroeder.com",
     "language": "JavaScript",
     "title": "News Shuffle",
-    "description": "Provides a shuffle button to send you to the best and most influential news websites on the web.",
+    "tagline": "A random great news site",
+    "description": "One button that sends you to a random site from the best and most influential news sources on the web.",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
     "links": [
@@ -89,7 +98,8 @@
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/news.mickschroeder.com"
       }
-    ]
+    ],
+    "group": "fun"
   },
   {
     "slug": "https://movies.mickschroeder.com",
@@ -97,6 +107,7 @@
     "repo": "https://github.com/mick-schroeder/movies.mickschroeder.com",
     "language": "TypeScript",
     "title": "Best Pictures",
+    "tagline": "The year’s best movies, ranked nightly",
     "description": "The best movies of the past 12 months, ranked every night by an AI critic.",
     "icon": "icon-movies.png",
     "screenshot": "screenshot-movies.png",
@@ -109,26 +120,7 @@
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
       }
-    ]
-  },
-  {
-    "slug": "https://github.com/mick-schroeder/mickschroeder.com",
-    "repo": "https://github.com/mick-schroeder/mickschroeder.com",
-    "homepage": "https://www.mickschroeder.com/",
-    "language": "JavaScript",
-    "title": "mickschroeder.com",
-    "description": "See source code for this website.",
-    "icon": "icon-mickschroeder.png",
-    "screenshot": "screenshot-mickschroeder.png",
-    "links": [
-      {
-        "label": "Website",
-        "url": "https://www.mickschroeder.com"
-      },
-      {
-        "label": "Source code",
-        "url": "https://github.com/mick-schroeder/mickschroeder.com"
-      }
-    ]
+    ],
+    "group": "fun"
   }
 ]

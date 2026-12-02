@@ -1,11 +1,5 @@
 [
   {
-    "title": "LinkedIn",
-    "cta": "Connect on LinkedIn",
-    "url": "https://www.linkedin.com/in/schroedermick/",
-    "icon": "/images/socials/linkedin.svg"
-  },
-  {
     "title": "GitHub",
     "cta": "View Projects",
     "url": "https://github.com/mick-schroeder",

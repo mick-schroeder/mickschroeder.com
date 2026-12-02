@@ -1,6 +1,6 @@
 # [mickschroeder.com](https://www.mickschroeder.com)
 
-Personal site for Mick Schroeder, PharmD — Irish-American indie software developer and pharmacist.
+Site for mick schroeder (always lowercase), an indie software company (legally Mick Schroeder, LLC), making apps for healthcare, research and fun.
 
 Static Astro 7 site with Tailwind CSS 4 and shadcn/ui (base-luma), rendered at build time with no client-side React. Typography is Helvetica, with Inter Tight as the web font fallback.
 
@@ -27,7 +27,7 @@ Use `pnpm astro dev stop` or `pnpm astro preview stop` to stop a background serv
 ## Content and components
 
 - Site identity and contact information: `src/config/site.ts`.
-- Interface strings: `src/locales/en/common.json`. Projects and social links: `src/data/{projects,socials}/en.json`; project images are in `src/assets/projects/`.
+- Interface strings: `src/locales/en/common.json`. Products and social links: `src/data/{projects,socials}/en.json`; each is listed under its `group` heading with its `tagline`, and those without a `homepage` come last in their group, marked archived. Project images are in `src/assets/projects/`.
 - Privacy policy and terms (shared by all Mick Schroeder sites): `src/data/legal/*.md`. Change the `updated` date in the frontmatter when you change the text.
 - Styles: `src/styles/global.css`. Add shadcn components with `pnpm dlx shadcn@latest add`.
 

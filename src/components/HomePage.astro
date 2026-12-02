@@ -1,14 +1,16 @@
 ---
-// Styled after movies.mickschroeder.com: full width, set mostly in big
-// display type, with each project beside its screenshot, like a movie's page.
+// The company's home page, styled after movies.mickschroeder.com: full width,
+// set mostly in big display type. Products first, each beside its screenshot
+// like a movie's page, then about us and contact.
 import { ArrowUpRight } from "lucide-react"
 import Logo from "@/assets/logo-mick-schroeder.svg"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
+import SiteNav from "@/components/SiteNav.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
 import { getRelativeLocaleUrl } from "astro:i18n"
-import type { Project } from "@/data/projects"
+import { projectGroups, type Project } from "@/data/projects"
 import type { SocialItem } from "@/data/socials"
 interface Props {
   lang: Language
@@ -16,9 +18,33 @@ interface Props {
   projects: Project[]
   socials: SocialItem[]
   email: string
+  supportEmail: string
+  /** The founder's profile, linked from About us */
+  founderUrl: string
   pathname: string
 }
-const { lang, dict, projects, socials, email, pathname } = Astro.props
+const {
+  lang,
+  dict,
+  projects,
+  socials,
+  email,
+  supportEmail,
+  founderUrl,
+  pathname,
+} = Astro.props
+// Products by group; in each, live ones first, then archived ones (no homepage)
+const groups = projectGroups.map((group) => ({
+  group,
+  name: dict[`group_${group}`],
+  projects: [
+    ...projects.filter((p) => p.group === group && p.homepage),
+    ...projects.filter((p) => p.group === group && !p.homepage),
+  ],
+}))
+
+// The support sentence, split around its {email} slot
+const [supportBefore, supportAfter = ""] = dict.support_body.split("{email}")
 
 const heading =
   "font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl"
@@ -28,7 +54,9 @@ const heading =
   <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a
       href={getRelativeLocaleUrl(lang)}
-      class="inline-flex min-h-10 items-center"
+      class="invisible inline-flex min-h-10 items-center"
+      aria-hidden="true"
+      tabindex="-1"
     >
       <Logo
         class="h-4 w-auto"
@@ -37,7 +65,10 @@ const heading =
         aria-label="Mick Schroeder"
       />
     </a>
-    <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+    <div class="flex items-center gap-4">
+      <SiteNav lang={lang} dict={dict} />
+      <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+    </div>
   </header>
 
   <section
@@ -53,9 +84,6 @@ const heading =
     <p class="mt-6 max-w-4xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
       {dict.hero_heading}
     </p>
-    <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-      {dict.intro_eyebrow}. {dict.hero_body}
-    </p>
   </section>
 
   <section
@@ -66,11 +94,46 @@ const heading =
     <h2 id="projects-heading" class={heading}>
       {dict.projects_heading}
     </h2>
-    <ol class="mt-8 flex flex-col gap-12 sm:gap-16">
-      {projects.map((project) => (
-        <ProjectCard project={project} dict={dict} />
-      ))}
-    </ol>
+    {groups.map(({ group, name, projects }) => (
+      <section aria-labelledby={`group-${group}`} class="mt-10 sm:mt-14">
+        <h3
+          id={`group-${group}`}
+          class="border-b pb-3 text-xl font-bold tracking-tight text-muted-foreground sm:text-2xl"
+        >
+          {name}
+        </h3>
+        <ol class="mt-8 flex flex-col gap-12 sm:gap-16">
+          {projects.map((project) => (
+            <ProjectCard project={project} dict={dict} />
+          ))}
+        </ol>
+      </section>
+    ))}
+  </section>
+
+  <section
+    id="about"
+    class="px-4 pt-20 sm:px-6"
+    aria-labelledby="about-heading"
+  >
+    <h2 id="about-heading" class={heading}>
+      {dict.about_heading}
+    </h2>
+    <p class="mt-4 max-w-3xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
+      {dict.about_body}
+    </p>
+    <p class="mt-4 max-w-2xl text-muted-foreground">
+      {dict.about_founder}{" "}
+      <a
+        href={founderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 font-medium text-foreground hover:text-primary"
+      >
+        {dict.about_founder_link}
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </a>
+    </p>
   </section>
 
   <section
@@ -81,15 +144,23 @@ const heading =
     <h2 id="contact-heading" class={heading}>
       {dict.contact_heading}
     </h2>
-    <p class="mt-4 max-w-2xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
-      {dict.contact_body}
-    </p>
+    <p class="mt-4 max-w-2xl text-muted-foreground">{dict.contact_body}</p>
     <a
       href={`mailto:${email}`}
       class="mt-6 inline-block text-2xl font-bold tracking-tight hover:text-primary sm:text-4xl"
     >
       {email}
     </a>
+    <p class="mt-4 text-muted-foreground">
+      {supportBefore}
+      <a
+        href={`mailto:${supportEmail}`}
+        class="font-medium text-foreground hover:text-primary"
+      >
+        {supportEmail}
+      </a>
+      {supportAfter}
+    </p>
     <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
       {socials.map((item) => (
         <li>

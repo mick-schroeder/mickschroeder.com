@@ -1,0 +1,28 @@
+---
+// Links to the home page's sections, set like the nav on movies.mickschroeder.com
+import type { Dictionary, Language } from "@/i18n/config"
+import { getRelativeLocaleUrl } from "astro:i18n"
+interface Props {
+  lang: Language
+  dict: Dictionary
+}
+const { lang, dict } = Astro.props
+const home = getRelativeLocaleUrl(lang)
+const links = [
+  { name: dict.projects_heading, href: `${home}#projects` },
+  { name: dict.about_heading, href: `${home}#about` },
+  { name: dict.contact_heading, href: `${home}#contact` },
+]
+---
+
+<nav aria-label={dict.navigation_label}>
+  <ul class="flex gap-4 text-sm text-muted-foreground">
+    {links.map(({ name, href }) => (
+      <li>
+        <a href={href} class="hover:text-foreground">
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

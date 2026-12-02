@@ -5,11 +5,12 @@ import { Font } from "astro:assets"
 import { GA4_MEASUREMENT_ID } from "astro:env/server"
 import GoogleAnalytics from "@/components/GoogleAnalytics.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
+import SiteNav from "@/components/SiteNav.astro"
 import { siteConfig } from "@/config/site"
 import type { Dictionary, Language } from "@/i18n/config"
 import { getRelativeLocaleUrl } from "astro:i18n"
 import { languages } from "@/i18n/config"
-import { buildPersonJsonLd } from "@/lib/seo"
+import { buildOrganizationJsonLd, organizationId } from "@/lib/seo"
 
 interface Props {
   lang: Language
@@ -37,7 +38,7 @@ const {
 const siteUrl = siteConfig.siteUrl.replace(/\/$/, "")
 const resolvedTitle = title
   ? `${title} — ${siteConfig.title}`
-  : siteConfig.title
+  : `${siteConfig.title} — ${siteConfig.tagline}`
 const resolvedDescription = description || dict.site_description
 const canonicalPath = pathname || "/"
 const canonical = `${siteUrl}${canonicalPath}`
@@ -49,8 +50,13 @@ const imageUrl = defaultImage.startsWith("http")
 const ogLocale = lang === "en" ? "en_US" : lang
 
 const ldGraph = [
-  { "@type": "WebSite", name: siteConfig.title, url: siteUrl },
-  buildPersonJsonLd(siteConfig, siteUrl, languages),
+  {
+    "@type": "WebSite",
+    name: siteConfig.title,
+    url: siteUrl,
+    publisher: { "@id": organizationId(siteUrl) },
+  },
+  buildOrganizationJsonLd(siteConfig, siteUrl, languages),
   ...(robots.startsWith("noindex")
     ? []
     : [
@@ -169,7 +175,10 @@ const gaId = GA4_MEASUREMENT_ID
               aria-label="Mick Schroeder"
             />
           </a>
-          <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+          <div class="flex items-center gap-4">
+            <SiteNav lang={lang} dict={dict} />
+            <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+          </div>
         </header>
 
         <main id="main-content" class="px-4 pb-8 sm:px-6">

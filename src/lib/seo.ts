@@ -1,6 +1,6 @@
 import { resolveProjectAsset } from "@/lib/project-assets"
 import type { Project } from "@/data/projects"
-import type { SiteConfig } from "@/config/site"
+import { linkedinUrl, type SiteConfig } from "@/config/site"
 
 export type SoftwareProject = Pick<
   Project,
@@ -14,10 +14,13 @@ export type SoftwareProject = Pick<
   | "license"
 >
 
+/** The company's node id, for other nodes to point at */
+export const organizationId = (siteUrl: string) =>
+  `${siteUrl.replace(/\/$/, "")}/#organization`
+
 export function buildSoftwareSourceCodeJsonLd(
   projects: SoftwareProject[],
-  siteUrl: string,
-  authorName?: string
+  siteUrl: string
 ): Record<string, unknown>[] {
   const base = siteUrl.replace(/\/$/, "")
   return (projects || []).map((project) => {
@@ -44,29 +47,49 @@ export function buildSoftwareSourceCodeJsonLd(
       codeRepository: repoLink,
       programmingLanguage: project.language,
       license: project.license,
-      author: { "@type": "Person", name: authorName || "", url: base },
+      author: { "@id": organizationId(base) },
       image: absoluteImage,
       sameAs,
     }
   })
 }
 
-export function buildPersonJsonLd(
+/** The company, with its founder */
+export function buildOrganizationJsonLd(
   site: SiteConfig,
   siteUrl: string,
   languages: readonly string[]
 ): Record<string, unknown> {
+  const base = siteUrl.replace(/\/$/, "")
+  return {
+    "@type": "Organization",
+    "@id": organizationId(base),
+    name: site.organization.name,
+    legalName: site.organization.legalName,
+    url: base,
+    logo: `${base}${site.organization.logo}`,
+    email: site.social.email,
+    sameAs: [`https://github.com/${site.social.github}`],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: site.social.support,
+    },
+    founder: buildPersonJsonLd(site, languages),
+  }
+}
+
+function buildPersonJsonLd(
+  site: SiteConfig,
+  languages: readonly string[]
+): Record<string, unknown> {
   const langName: Record<string, string> = { en: "English", ga: "Irish" }
   const sameAs = [
-    siteUrl,
     site.social.twitter
       ? `https://twitter.com/${site.social.twitter.replace(/^@/, "")}`
       : undefined,
     site.social.github ? `https://github.com/${site.social.github}` : undefined,
-    site.social.linkedin
-      ? `https://www.linkedin.com/in/${site.social.linkedin}/`
-      : undefined,
-    site.social.email ? `mailto:${site.social.email}` : undefined,
+    site.social.linkedin ? linkedinUrl : undefined,
   ].filter(Boolean)
 
   return {
@@ -75,11 +98,6 @@ export function buildPersonJsonLd(
     givenName: site.person?.givenName,
     familyName: site.person?.familyName,
     alternateName: site.person?.alternateName,
-    url: siteUrl,
-    image: site.image?.startsWith("http")
-      ? site.image
-      : `${siteUrl.replace(/\/$/, "")}${site.image}`,
-    email: site.social.email ? `mailto:${site.social.email}` : undefined,
     jobTitle: site.person?.jobTitle,
     sameAs,
     knowsLanguage: languages.map((lng) => langName[lng] || lng),
