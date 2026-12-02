@@ -22,7 +22,7 @@ pnpm build
 pnpm preview
 ```
 
-Use `pnpm astro dev stop` or `pnpm astro preview stop` to stop a background server. Automated checks use `--ignore-lock` to run independent foreground servers.
+Use `pnpm astro dev stop` or `pnpm astro preview stop` to stop a background server.
 
 ## Content and components
 
@@ -39,23 +39,13 @@ The theme toggle follows system preferences by default, stores explicit choices 
 
 Set `GA4_MEASUREMENT_ID` to a GA4 measurement ID, such as `G-XXXXXXXXXX`, as a GitHub Actions variable or in a local `.env` file. This enables Google Analytics through Partytown. When unset, no analytics scripts or Partytown runtime are emitted.
 
-The analytics build test uses a placeholder ID and sends no analytics requests.
-
 ## Verification
-
-Install the test browser once:
-
-```sh
-pnpm exec playwright install chromium
-```
-
-Then run:
 
 ```sh
 pnpm verify
 ```
 
-This runs formatting, lint and type checks, a production build, and browser/accessibility tests.
+This runs formatting, lint and type checks, and a production build.
 
 Individual commands:
 
@@ -63,13 +53,12 @@ Individual commands:
 pnpm check
 pnpm format:check
 pnpm build
-pnpm test
 pnpm audit:prod
 ```
 
-`pnpm format` applies formatting. Browser checks use port 4322. Keep `GA4_MEASUREMENT_ID` unset for the browser checks.
+`pnpm format` applies formatting.
 
-GitHub Actions runs the same verification on pull requests and pushes to `main`, saving browser screenshots and traces. Local results are in `test-results/` and `playwright-report/` and are excluded from Git.
+GitHub Actions runs the same verification on pull requests and pushes to `main`.
 
 With analytics disabled, the theme script is inline; no standalone JavaScript files or Partytown runtime are emitted.
 

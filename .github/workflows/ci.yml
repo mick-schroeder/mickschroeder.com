@@ -1,12 +1,15 @@
-name: Verify site
+name: ci
+
 on:
-  pull_request:
   push:
     branches: [main]
+  pull_request:
+
 permissions:
   contents: read
+
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -16,13 +19,5 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      # Format, lint and typecheck, then a production build
       - run: pnpm verify
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: browser-results
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14

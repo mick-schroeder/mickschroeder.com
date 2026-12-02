@@ -6,13 +6,7 @@ import globals from "globals"
 import tseslint from "typescript-eslint"
 
 export default defineConfig([
-  globalIgnores([
-    "dist",
-    ".astro",
-    "output",
-    "playwright-report",
-    "test-results",
-  ]),
+  globalIgnores(["dist", ".astro"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
@@ -26,7 +20,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ["tests/**", "*.config.*"],
+    files: ["*.config.*"],
     languageOptions: { globals: globals.node },
   },
 ])

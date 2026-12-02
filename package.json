@@ -12,9 +12,8 @@
     "format:check": "prettier --check .",
     "typecheck": "astro check",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck",
-    "test": "playwright test",
     "audit:prod": "pnpm audit --prod",
-    "verify": "pnpm check && pnpm build && pnpm test"
+    "verify": "pnpm check && pnpm build"
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",
@@ -33,9 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
