@@ -1,34 +1,49 @@
-// @ts-check
-import { loadEnv } from "vite";
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import partytown from "@astrojs/partytown";
+import { existsSync } from "node:fs"
+import partytown from "@astrojs/partytown"
+import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig, envField, fontProviders } from "astro/config"
 
-const env = loadEnv(
-  process.env.NODE_ENV ?? "production",
-  process.cwd(),
-  "PUBLIC_",
-);
-const analyticsId = process.env.PUBLIC_GTAG_ID || env.PUBLIC_GTAG_ID;
+// Partytown is only added when analytics are on (GA4_MEASUREMENT_ID is set)
+if (existsSync(".env")) process.loadEnvFile()
+const analytics = Boolean(process.env["GA4_MEASUREMENT_ID"])
 
 export default defineConfig({
   site: "https://www.mickschroeder.com",
-  output: "static",
   trailingSlash: "always",
+  // Helvetica's stand-in where it isn't installed; served from this site
+  fonts: [
+    {
+      name: "Inter Tight",
+      cssVariable: "--font-inter-tight",
+      provider: fontProviders.fontsource(),
+      weights: ["400 800"],
+      styles: ["normal"],
+      fallbacks: ["Arial", "sans-serif"],
+    },
+  ],
   i18n: {
-    locales: ["en", "ga"],
+    locales: ["en"], // add "ga" with languages in src/i18n/config.ts
     defaultLocale: "en",
     routing: { prefixDefaultLocale: false },
   },
+  env: {
+    schema: {
+      // Google Analytics 4, e.g. G-XXXXXXXXXX. Unset builds without analytics.
+      GA4_MEASUREMENT_ID: envField.string({
+        context: "server",
+        access: "public",
+        optional: true,
+      }),
+    },
+  },
   vite: { plugins: [tailwindcss()] },
   integrations: [
-    sitemap({
-      filter: (page) =>
-        !new URL(page).pathname.match(/^\/(en(?:\/|$)|404(?:[/.]|$))/),
-    }),
-    ...(analyticsId
+    react(),
+    sitemap(),
+    ...(analytics
       ? [partytown({ config: { forward: ["dataLayer.push"] } })]
       : []),
   ],
-});
+})

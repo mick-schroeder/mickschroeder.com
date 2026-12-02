@@ -1,19 +1,18 @@
 ---
-import Monitor from "@lucide/astro/icons/monitor";
-import Moon from "@lucide/astro/icons/moon";
-import Sun from "@lucide/astro/icons/sun";
-import { buttonVariants } from "@/components/ui/button";
-import type { Dictionary } from "@/i18n/config";
+import { Monitor, Moon, Sun } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import type { Dictionary } from "@/i18n/config"
 interface Props {
-  dict: Dictionary;
-  class?: string;
+  dict: Dictionary
+  class?: string
 }
-const { dict, class: className } = Astro.props;
+const { dict, class: className } = Astro.props
 ---
 
 <button
   type="button"
   hidden
+  data-slot="button"
   class={buttonVariants({ variant: "ghost", size: "icon", className })}
   aria-label={dict.theme_cycle}
   data-theme-toggle
@@ -24,12 +23,12 @@ const { dict, class: className } = Astro.props;
   data-action={dict.theme_cycle}
 >
   <span data-icon="dark" hidden>
-    <Moon class="h-4 w-4" aria-hidden="true" />
+    <Moon className="size-4" aria-hidden="true" />
   </span>
   <span data-icon="light" hidden>
-    <Sun class="h-4 w-4" aria-hidden="true" />
+    <Sun className="size-4" aria-hidden="true" />
   </span>
   <span data-icon="system">
-    <Monitor class="h-4 w-4" aria-hidden="true" />
+    <Monitor className="size-4" aria-hidden="true" />
   </span>
 </button>

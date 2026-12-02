@@ -1,35 +1,35 @@
 ---
-import Footer from "@/components/Footer.astro";
-import HomePage from "@/components/HomePage.astro";
-import MainLayout from "@/layouts/main.astro";
-import { siteConfig } from "@/config/site";
-import type { Language } from "@/i18n/config";
-import { getDictionary } from "@/i18n/config";
-import { getProjects } from "@/data/projects";
-import { getSocials } from "@/data/socials";
-import { buildSoftwareSourceCodeJsonLd } from "@/lib/seo";
+import HomePage from "@/components/HomePage.astro"
+import MainLayout from "@/layouts/main.astro"
+import { siteConfig } from "@/config/site"
+import type { Language } from "@/i18n/config"
+import { getDictionary } from "@/i18n/config"
+import { getProjects } from "@/data/projects"
+import { getSocials } from "@/data/socials"
+import { buildSoftwareSourceCodeJsonLd } from "@/lib/seo"
 
 interface Props {
-  lang: Language;
+  lang: Language
 }
-const { lang } = Astro.props;
-const dict = getDictionary(lang);
-const projects = getProjects(lang);
-const socials = getSocials(lang);
-const pathname = Astro.url.pathname;
+const { lang } = Astro.props
+const dict = getDictionary(lang)
+const projects = getProjects(lang)
+const socials = getSocials(lang)
+const pathname = Astro.url.pathname
 const jsonLd = buildSoftwareSourceCodeJsonLd(
   projects,
   siteConfig.siteUrl,
-  siteConfig.person.fullName || siteConfig.author,
-);
+  siteConfig.person.fullName || siteConfig.author
+)
 ---
 
-<MainLayout lang={lang} dict={dict} pathname={pathname} jsonLd={jsonLd}>
+<MainLayout lang={lang} dict={dict} pathname={pathname} jsonLd={jsonLd} bare>
   <HomePage
     dict={dict}
     projects={projects}
     socials={socials}
     email={siteConfig.social.email}
+    lang={lang}
+    pathname={pathname}
   />
-  <Footer lang={lang} dict={dict} />
 </MainLayout>

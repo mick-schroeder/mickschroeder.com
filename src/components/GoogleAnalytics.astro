@@ -1,11 +1,11 @@
 ---
 interface Props {
-  measurementId: string;
+  measurementId: string
 }
-const { measurementId } = Astro.props;
+const { measurementId } = Astro.props
 if (!/^G-[A-Z0-9]+$/.test(measurementId))
-  throw new Error("PUBLIC_GTAG_ID must be a GA4 measurement ID (G-...).");
-const init = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(measurementId)});`;
+  throw new Error("GA4_MEASUREMENT_ID must be a GA4 measurement ID (G-...).")
+const init = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(measurementId)});`
 ---
 
 <script

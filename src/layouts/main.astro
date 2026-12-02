@@ -1,22 +1,28 @@
 ---
-import "@/styles/global.css";
-import themeScript from "@/scripts/theme.js?raw";
-import GoogleAnalytics from "@/components/GoogleAnalytics.astro";
-import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
-import ThemeToggle from "@/components/ThemeToggle.astro";
-import { siteConfig } from "@/config/site";
-import type { Dictionary, Language } from "@/i18n/config";
-import { defaultLanguage, languages, pathWithLang } from "@/i18n/config";
-import { buildPersonJsonLd } from "@/lib/seo";
+import "@/styles/global.css"
+import Logo from "@/assets/logo-mick-schroeder.svg"
+import { Font } from "astro:assets"
+import { GA4_MEASUREMENT_ID } from "astro:env/server"
+import themeScript from "@/scripts/theme.js?raw"
+import GoogleAnalytics from "@/components/GoogleAnalytics.astro"
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
+import ThemeToggle from "@/components/ThemeToggle.astro"
+import { siteConfig } from "@/config/site"
+import type { Dictionary, Language } from "@/i18n/config"
+import { getRelativeLocaleUrl } from "astro:i18n"
+import { languages } from "@/i18n/config"
+import { buildPersonJsonLd } from "@/lib/seo"
 
 interface Props {
-  lang: Language;
-  dict: Dictionary;
-  title?: string;
-  description?: string;
-  pathname: string;
-  jsonLd?: Array<Record<string, unknown>>;
-  robots?: string;
+  lang: Language
+  dict: Dictionary
+  title?: string
+  description?: string
+  pathname: string
+  jsonLd?: Array<Record<string, unknown>>
+  robots?: string
+  /** Skip the header and page width: the page lays itself out. */
+  bare?: boolean
 }
 
 const {
@@ -27,32 +33,22 @@ const {
   pathname,
   jsonLd = [],
   robots = "index,follow",
-} = Astro.props as Props;
+  bare = false,
+} = Astro.props as Props
 
-const siteUrl = siteConfig.siteUrl.replace(/\/$/, "");
+const siteUrl = siteConfig.siteUrl.replace(/\/$/, "")
 const resolvedTitle = title
   ? `${title} — ${siteConfig.title}`
-  : siteConfig.title;
-const resolvedDescription = description || dict.site_description;
-const canonicalPath = pathWithLang(lang, pathname || "/");
-const canonical = `${siteUrl}${canonicalPath}`;
-const defaultImage = siteConfig.image || "/images/icon.png";
+  : siteConfig.title
+const resolvedDescription = description || dict.site_description
+const canonicalPath = pathname || "/"
+const canonical = `${siteUrl}${canonicalPath}`
+const defaultImage = siteConfig.image || "/images/icon.png"
 const imageUrl = defaultImage.startsWith("http")
   ? defaultImage
-  : `${siteUrl}${defaultImage}`;
-const ogLocaleMap: Record<string, string> = { en: "en_US", ga: "ga_IE" };
-const ogLocale = ogLocaleMap[lang] || "en_US";
-
-const alternateLinks = [
-  ...languages.map((lng) => ({
-    href: `${siteUrl}${pathWithLang(lng, pathname)}`,
-    hrefLang: lng,
-  })),
-  {
-    href: `${siteUrl}${pathWithLang(defaultLanguage, pathname)}`,
-    hrefLang: "x-default",
-  },
-];
+  : `${siteUrl}${defaultImage}`
+// One language for now: add og:locale:alternate and hreflang links with the second
+const ogLocale = lang === "en" ? "en_US" : lang
 
 const ldGraph = [
   { "@type": "WebSite", name: siteConfig.title, url: siteUrl },
@@ -67,7 +63,7 @@ const ldGraph = [
               "@type": "ListItem",
               position: 1,
               name: dict.home_label,
-              item: `${siteUrl}${pathWithLang(lang, "/")}`,
+              item: `${siteUrl}${getRelativeLocaleUrl(lang)}`,
             },
             ...(title
               ? [
@@ -83,18 +79,12 @@ const ldGraph = [
         },
       ]),
   ...jsonLd,
-];
-const ld = { "@context": "https://schema.org", "@graph": ldGraph };
+]
+const ld = { "@context": "https://schema.org", "@graph": ldGraph }
 
-const navLogo = "/images/icon-circle.svg";
-const homeHref = pathWithLang(lang, "/");
-const navItems = [
-  { href: `${homeHref}#projects`, label: dict["projects_heading"] },
-  { href: `${homeHref}#socials`, label: dict["socials_heading"] },
-  { href: `${homeHref}#contact`, label: dict["contact_heading"] },
-];
-const skipLabel = dict["skip_to_content"];
-const gaId = import.meta.env.PUBLIC_GTAG_ID;
+const homeHref = getRelativeLocaleUrl(lang)
+const skipLabel = dict["skip_to_content"]
+const gaId = GA4_MEASUREMENT_ID
 ---
 
 <!doctype html>
@@ -108,6 +98,7 @@ const gaId = import.meta.env.PUBLIC_GTAG_ID;
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-inter-tight" />
     {gaId && <GoogleAnalytics measurementId={gaId} />}
     <title>{resolvedTitle}</title>
     {resolvedDescription && (
@@ -129,14 +120,6 @@ const gaId = import.meta.env.PUBLIC_GTAG_ID;
       <meta property="og:image:alt" content={resolvedDescription} />
     )}
     <meta property="og:locale" content={ogLocale} />
-    {languages
-      .filter((lng) => lng !== lang)
-      .map((lng) => (
-        <meta
-          property="og:locale:alternate"
-          content={ogLocaleMap[lng] || lng}
-        />
-      ))}
 
     <meta name="twitter:card" content="summary_large_image" />
     {siteConfig.social.twitter && (
@@ -157,10 +140,6 @@ const gaId = import.meta.env.PUBLIC_GTAG_ID;
     )}
     <meta name="twitter:image" content={imageUrl} />
 
-    {alternateLinks.map((alt) => (
-      <link rel="alternate" href={alt.href} hreflang={alt.hrefLang} />
-    ))}
-
     <script
       is:inline
       type="application/ld+json"
@@ -177,54 +156,43 @@ const gaId = import.meta.env.PUBLIC_GTAG_ID;
       {skipLabel}
     </a>
 
-    <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
-      <div class="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-4 py-3 sm:flex sm:flex-wrap sm:gap-5 sm:px-5 sm:py-4">
-        <a
-          href={homeHref}
-          class="inline-flex items-center gap-2 text-foreground no-underline transition-colors hover:text-primary hover:no-underline"
-        >
-          <img
-            src={navLogo}
-            alt={dict["logo_alt"]}
-            class="h-7 w-7"
-            width="28"
-            height="28"
-            decoding="async"
-          />
-          <span class="block whitespace-nowrap text-base font-semibold tracking-tight sm:text-lg">
-            mick schroeder
-          </span>
-        </a>
+    {bare ? (
+      <main id="main-content">
+        <slot />
+      </main>
+    ) : (
+      <>
+        <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+          <div class="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-4 py-3 sm:flex sm:flex-wrap sm:gap-5 sm:px-5 sm:py-4">
+            <a
+              href={homeHref}
+              class="inline-flex min-h-10 items-center text-foreground no-underline transition-colors hover:text-primary hover:no-underline"
+            >
+              <Logo
+                class="h-4 w-auto sm:h-[1.125rem]"
+                fill="currentColor"
+                role="img"
+                aria-label="Mick Schroeder"
+              />
+            </a>
 
-        <nav
-          aria-label={dict.navigation_label}
-          class="order-3 col-span-2 w-full sm:order-none sm:ml-auto sm:w-auto"
-        >
-          <ul class="flex flex-wrap items-center justify-start gap-1.5 text-sm font-medium sm:justify-center">
-            {navItems.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="rounded-md px-3 py-2 text-sm text-foreground no-underline transition-colors hover:bg-accent hover:text-primary hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div class="flex items-center justify-end gap-1 sm:gap-2">
-          <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
-          <ThemeToggle dict={dict} class="text-foreground hover:text-primary" />
-        </div>
-      </div>
-    </header>
+            <div class="flex items-center justify-end gap-1 sm:ml-auto sm:gap-2">
+              <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+              <ThemeToggle
+                dict={dict}
+                class="text-foreground hover:text-primary"
+              />
+            </div>
+          </div>
+        </header>
 
-    <main
-      id="main-content"
-      class="mx-auto w-full max-w-6xl px-5 pb-8 pt-5 sm:px-8"
-    >
-      <slot />
-    </main>
+        <main
+          id="main-content"
+          class="mx-auto w-full max-w-6xl px-5 pb-8 pt-5 sm:px-8"
+        >
+          <slot />
+        </main>
+      </>
+    )}
   </body>
 </html>

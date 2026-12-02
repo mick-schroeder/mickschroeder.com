@@ -24,6 +24,6 @@ export const siteConfig = {
       },
     ],
   },
-} as const;
+} as const
 
-export type SiteConfig = typeof siteConfig;
+export type SiteConfig = typeof siteConfig

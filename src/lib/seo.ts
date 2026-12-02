@@ -1,6 +1,6 @@
-import { resolveProjectAsset } from "@/lib/project-assets";
-import type { Project } from "@/data/projects";
-import type { SiteConfig } from "@/config/site";
+import { resolveProjectAsset } from "@/lib/project-assets"
+import type { Project } from "@/data/projects"
+import type { SiteConfig } from "@/config/site"
 
 export type SoftwareProject = Pick<
   Project,
@@ -12,30 +12,30 @@ export type SoftwareProject = Pick<
   | "homepage"
   | "language"
   | "license"
->;
+>
 
 export function buildSoftwareSourceCodeJsonLd(
   projects: SoftwareProject[],
   siteUrl: string,
-  authorName?: string,
+  authorName?: string
 ): Record<string, unknown>[] {
-  const base = siteUrl.replace(/\/$/, "");
+  const base = siteUrl.replace(/\/$/, "")
   return (projects || []).map((project) => {
     const links = Array.isArray(project.links)
       ? project.links.map((link) => link.url)
-      : [];
-    const repoLink = project.repo || undefined;
-    const liveUrl = project.homepage || undefined;
-    const icon = project.icon || "";
+      : []
+    const repoLink = project.repo || undefined
+    const liveUrl = project.homepage || undefined
+    const icon = project.icon || ""
     const absoluteImage = new URL(resolveProjectAsset(icon).src, `${base}/`)
-      .href;
+      .href
     const sameAs = [
       ...new Set([
         ...links,
         ...(repoLink ? [repoLink] : []),
         ...(liveUrl ? [liveUrl] : []),
       ]),
-    ];
+    ]
     return {
       "@type": "SoftwareSourceCode",
       name: project.title,
@@ -47,16 +47,16 @@ export function buildSoftwareSourceCodeJsonLd(
       author: { "@type": "Person", name: authorName || "", url: base },
       image: absoluteImage,
       sameAs,
-    };
-  });
+    }
+  })
 }
 
 export function buildPersonJsonLd(
   site: SiteConfig,
   siteUrl: string,
-  languages: readonly string[],
+  languages: readonly string[]
 ): Record<string, unknown> {
-  const langName: Record<string, string> = { en: "English", ga: "Irish" };
+  const langName: Record<string, string> = { en: "English", ga: "Irish" }
   const sameAs = [
     siteUrl,
     site.social.twitter
@@ -67,7 +67,7 @@ export function buildPersonJsonLd(
       ? `https://www.linkedin.com/in/${site.social.linkedin}/`
       : undefined,
     site.social.email ? `mailto:${site.social.email}` : undefined,
-  ].filter(Boolean);
+  ].filter(Boolean)
 
   return {
     "@type": "Person",
@@ -88,5 +88,5 @@ export function buildPersonJsonLd(
       name: a.name,
       url: a.url,
     })),
-  };
+  }
 }

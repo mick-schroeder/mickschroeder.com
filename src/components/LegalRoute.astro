@@ -1,0 +1,75 @@
+---
+// The privacy policy and terms pages, shared by every Mick Schroeder site.
+// Written in English; pages in other languages say so and link to English.
+import MainLayout from "@/layouts/main.astro"
+import Footer from "@/components/Footer.astro"
+import { getRelativeLocaleUrl } from "astro:i18n"
+import { defaultLanguage, getDictionary, type Language } from "@/i18n/config"
+import * as privacy from "@/data/legal/privacy-policy.md"
+import * as terms from "@/data/legal/terms.md"
+interface Props {
+  lang: Language
+  page: "privacy" | "terms"
+}
+const { lang, page } = Astro.props
+const dict = getDictionary(lang)
+// The text is in src/data/legal/*.md; its frontmatter has the "updated" date
+const doc =
+  page === "privacy"
+    ? {
+        title: dict.privacy_title,
+        description: dict.privacy_description,
+        md: privacy,
+        path: "/privacy-policy/",
+      }
+    : {
+        title: dict.terms_title,
+        description: dict.terms_description,
+        md: terms,
+        path: "/terms/",
+      }
+const { Content } = doc.md
+const updatedDate = String(doc.md.frontmatter.updated)
+const updated = new Intl.DateTimeFormat(lang === "en" ? "en-US" : lang, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(updatedDate))
+---
+
+<MainLayout
+  lang={lang}
+  dict={dict}
+  pathname={Astro.url.pathname}
+  title={doc.title}
+  description={doc.description}
+>
+  <article class="mx-auto max-w-2xl">
+    <header class="border-b py-10 sm:py-14">
+      <p class="text-sm text-muted-foreground">
+        {dict.legal_updated}: <time datetime={updatedDate}>{updated}</time>
+      </p>
+      <h1 class="mt-3 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+        {doc.title}
+      </h1>
+      {lang !== defaultLanguage && (
+        <p class="mt-5 leading-relaxed">
+          {dict.legal_english_note}{" "}
+          <a
+            href={getRelativeLocaleUrl(defaultLanguage, doc.path)}
+            hreflang="en"
+          >
+            {dict.legal_english_link}
+          </a>
+          .
+        </p>
+      )}
+    </header>
+    <div
+      lang="en"
+      class="pt-8 pb-8 leading-relaxed text-muted-foreground [&_h2]:mt-8 [&_h2]:border-t [&_h2]:pt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2+p]:mt-3 [&_p]:mt-4 [&>p:first-child]:mt-0"
+    >
+      <Content />
+    </div>
+  </article>
+  <Footer lang={lang} dict={dict} />
+</MainLayout>

@@ -88,6 +88,26 @@
     ]
   },
   {
+    "slug": "https://movies.mickschroeder.com",
+    "homepage": "https://movies.mickschroeder.com",
+    "repo": "https://github.com/mick-schroeder/movies.mickschroeder.com",
+    "language": "TypeScript",
+    "title": "Best Pictures",
+    "description": "Na scannáin is fearr ón 12 mhí atá caite, rangaithe gach oíche ag criticeoir AI.",
+    "icon": "icon-movies.png",
+    "screenshot": "screenshot-movies.png",
+    "links": [
+      {
+        "label": "Bain triail as",
+        "url": "https://movies.mickschroeder.com"
+      },
+      {
+        "label": "Cód foinse",
+        "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
+      }
+    ]
+  },
+  {
     "slug": "https://github.com/mick-schroeder/mickschroeder.com",
     "repo": "https://github.com/mick-schroeder/mickschroeder.com",
     "homepage": "https://www.mickschroeder.com/",

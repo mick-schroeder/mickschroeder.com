@@ -1,11 +1,11 @@
 ---
-import MainLayout from "@/layouts/main.astro";
-import { defaultLanguage, getDictionary } from "@/i18n/config";
-import Button from "@/components/ui/astro/Button.astro";
+import MainLayout from "@/layouts/main.astro"
+import { defaultLanguage, getDictionary } from "@/i18n/config"
+import { buttonVariants } from "@/components/ui/button"
 
-const lang = defaultLanguage;
-const dict = getDictionary(lang);
-const pathname = Astro.url.pathname;
+const lang = defaultLanguage
+const dict = getDictionary(lang)
+const pathname = Astro.url.pathname
 ---
 
 <MainLayout
@@ -21,25 +21,24 @@ const pathname = Astro.url.pathname;
     <h1 class="mt-2 text-3xl font-bold">{dict["not_found_heading"]}</h1>
     <p class="mt-3 max-w-xl text-muted-foreground">{dict["not_found_body"]}</p>
     <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-      <Button href="/" size="lg" className="px-6 py-3 text-sm">
+      <a href="/" data-slot="button" class={buttonVariants({ size: "lg" })}>
         {dict["not_found_cta_home"]}
-      </Button>
-      <Button
+      </a>
+      <button
         type="button"
-        variant="outline"
-        size="lg"
-        className="px-6 py-3 text-sm"
+        data-slot="button"
+        class={buttonVariants({ variant: "outline", size: "lg" })}
         data-go-back
       >
         {dict["not_found_cta_back"]}
-      </Button>
+      </button>
     </div>
   </div>
 </MainLayout>
 
 <script>
   document.querySelector("[data-go-back]")?.addEventListener("click", () => {
-    if (window.history.length > 1) window.history.back();
-    else window.location.assign("/");
-  });
+    if (window.history.length > 1) window.history.back()
+    else window.location.assign("/")
+  })
 </script>

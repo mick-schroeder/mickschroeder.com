@@ -1,82 +1,125 @@
 ---
-import Contact from "@/components/Contact.astro";
-import Button from "@/components/ui/astro/Button.astro";
-import Projects from "@/components/Projects.astro";
-import Socials from "@/components/Socials.astro";
-import ArrowDown from "@lucide/astro/icons/arrow-down";
-import type { Dictionary } from "@/i18n/config";
-import type { Project } from "@/data/projects";
-import type { SocialItem } from "@/data/socials";
+// One left-aligned column, set mostly in type: a large intro, then projects
+// and contact as ruled sections. Each block fades in after the one above.
+import { ArrowUpRight } from "lucide-react"
+import Logo from "@/assets/logo-mick-schroeder.svg"
+import Footer from "@/components/Footer.astro"
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
+import ProjectRow from "@/components/ProjectRow.astro"
+import ThemeToggle from "@/components/ThemeToggle.astro"
+import type { Dictionary, Language } from "@/i18n/config"
+import { getRelativeLocaleUrl } from "astro:i18n"
+import type { Project } from "@/data/projects"
+import type { SocialItem } from "@/data/socials"
 interface Props {
-  dict: Dictionary;
-  projects: Project[];
-  socials: SocialItem[];
-  email?: string;
+  lang: Language
+  dict: Dictionary
+  projects: Project[]
+  socials: SocialItem[]
+  email: string
+  pathname: string
 }
-const { dict, projects, socials, email } = Astro.props;
+const { lang, dict, projects, socials, email, pathname } = Astro.props
+
+const fade =
+  "animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
+const delay = (step: number) => `animation-delay: ${step * 60}ms`
+const label = "text-sm font-medium text-muted-foreground"
 ---
 
-<section
-  class="border-b pb-10 pt-4 sm:pb-14 sm:pt-10 lg:pt-14"
-  aria-labelledby="intro-heading"
->
-  <p class="mb-5 text-xs font-medium tracking-wide text-primary sm:text-sm">
-    {dict.intro_eyebrow}
-  </p>
-  <h1
-    id="intro-heading"
-    class="max-w-4xl text-balance font-sans text-[2.5rem] leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
-  >
-    {dict.hero_heading}
-  </h1>
-  <div class="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12">
-    <p class="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-      {dict.hero_body}
-    </p>
-    <div class="flex shrink-0 flex-wrap items-center gap-3">
-      <Button href="#projects">
-        {dict.cta_projects}
-        <ArrowDown aria-hidden="true" />
-      </Button>
-      <Button href="#contact" variant="ghost">
-        {dict.cta_email}
-      </Button>
+<div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-6">
+  <header class="flex items-center justify-between gap-4 border-b py-3">
+    <a
+      href={getRelativeLocaleUrl(lang)}
+      class="inline-flex min-h-10 items-center no-underline"
+    >
+      <Logo
+        class="h-4 w-auto"
+        fill="currentColor"
+        role="img"
+        aria-label="Mick Schroeder"
+      />
+    </a>
+    <div class="flex items-center gap-1">
+      <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+      <ThemeToggle dict={dict} />
     </div>
-  </div>
-</section>
+  </header>
 
-<section
-  id="projects"
-  class="scroll-mt-32 pt-9 sm:pt-12"
-  aria-labelledby="projects-heading"
->
-  <div class="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
-    <div>
-      <h2 id="projects-heading" class="text-2xl font-semibold tracking-tight">
-        {dict.projects_heading}
-      </h2>
-      <p class="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-        {dict.projects_intro}
-      </p>
-    </div>
-  </div>
-  <Projects projects={projects} dict={dict} />
-</section>
-
-<div class="mt-12 grid gap-10 border-t pt-10 sm:mt-16 sm:gap-12 lg:grid-cols-[1fr_1.5fr] lg:pt-12">
-  <section id="socials" class="scroll-mt-32" aria-labelledby="socials-heading">
-    <h2 id="socials-heading" class="text-xl font-semibold tracking-tight">
-      {dict.socials_heading}
-    </h2>
-    <p class="mt-2 text-sm leading-6 text-muted-foreground">
-      {dict.socials_intro}
+  <section class="py-16 sm:py-24" aria-labelledby="intro-heading">
+    <h1
+      id="intro-heading"
+      class={`text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-7xl ${fade}`}
+      style={delay(0)}
+    >
+      {dict.hero_greeting}
+    </h1>
+    <p
+      class={`mt-8 text-balance text-2xl font-medium leading-tight tracking-tight sm:text-3xl ${fade}`}
+      style={delay(1)}
+    >
+      {dict.hero_heading}
     </p>
-    <Socials items={socials} dict={dict} />
+    <p
+      class={`mt-6 max-w-lg leading-relaxed text-muted-foreground ${fade}`}
+      style={delay(2)}
+    >
+      {dict.intro_eyebrow}. {dict.hero_body}
+    </p>
   </section>
-  <section id="contact" class="scroll-mt-32" aria-labelledby="contact-heading">
-    <h2 id="contact-heading" class="text-xl font-semibold tracking-tight">
+
+  <section
+    id="projects"
+    class={`border-t pt-6 ${fade}`}
+    style={delay(3)}
+    aria-labelledby="projects-heading"
+  >
+    <h2 id="projects-heading" class={label}>
+      {dict.projects_heading}
+    </h2>
+    <ol class="divide-y">
+      {projects.map((project) => (
+        <ProjectRow project={project} dict={dict} />
+      ))}
+    </ol>
+  </section>
+
+  <section
+    id="contact"
+    class="border-t pt-6 pb-16"
+    aria-labelledby="contact-heading"
+  >
+    <h2 id="contact-heading" class={label}>
       {dict.contact_heading}
     </h2>
-    <Contact email={email} dict={dict} />
+    <p class="mt-8 text-3xl font-bold tracking-tight sm:text-4xl">
+      {dict.contact_intro}
+    </p>
+    <p class="mt-3 max-w-lg leading-relaxed text-muted-foreground">
+      {dict.contact_body}
+    </p>
+    <a
+      href={`mailto:${email}`}
+      class="mt-6 inline-block text-xl font-medium tracking-tight sm:text-2xl"
+    >
+      {email}
+    </a>
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      {socials.map((item) => (
+        <li>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-medium"
+          >
+            {item.title}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
+
+  <Footer lang={lang} dict={dict} class="mt-auto pb-8" />
 </div>

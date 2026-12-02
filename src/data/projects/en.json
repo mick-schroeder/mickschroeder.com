@@ -9,7 +9,10 @@
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
     "links": [
-      { "label": "Website", "url": "https://cite.mickschroeder.com" },
+      {
+        "label": "Website",
+        "url": "https://cite.mickschroeder.com"
+      },
       {
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/cite.mickschroeder.com"
@@ -26,7 +29,10 @@
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
     "links": [
-      { "label": "Website", "url": "https://potatogame.mickschroeder.com" },
+      {
+        "label": "Website",
+        "url": "https://potatogame.mickschroeder.com"
+      },
       {
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/potatogame"
@@ -44,7 +50,6 @@
     "description": "RxShortages was an open-source cross-platform mobile application for health care professionals providing information about drug shortages.",
     "icon": "icon-rxshortages.png",
     "screenshot": "screenshot-rxshortages.png",
-
     "links": [
       {
         "label": "Source code",
@@ -59,7 +64,6 @@
     "description": "Free Spelling dictionary containing medical terms for Microsoft Word / Office.",
     "icon": "icon-spell.png",
     "screenshot": "screenshot-spell.png",
-
     "links": [
       {
         "label": "Source code",
@@ -76,12 +80,34 @@
     "description": "Provides a shuffle button to send you to the best and most influential news websites on the web.",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
-
     "links": [
-      { "label": "Website", "url": "https://news.mickschroeder.com" },
+      {
+        "label": "Website",
+        "url": "https://news.mickschroeder.com"
+      },
       {
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/news.mickschroeder.com"
+      }
+    ]
+  },
+  {
+    "slug": "https://movies.mickschroeder.com",
+    "homepage": "https://movies.mickschroeder.com",
+    "repo": "https://github.com/mick-schroeder/movies.mickschroeder.com",
+    "language": "TypeScript",
+    "title": "Best Pictures",
+    "description": "The best movies of the past 12 months, ranked every night by an AI critic.",
+    "icon": "icon-movies.png",
+    "screenshot": "screenshot-movies.png",
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://movies.mickschroeder.com"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
       }
     ]
   },
@@ -94,9 +120,11 @@
     "description": "See source code for this website.",
     "icon": "icon-mickschroeder.png",
     "screenshot": "screenshot-mickschroeder.png",
-
     "links": [
-      { "label": "Website", "url": "https://www.mickschroeder.com" },
+      {
+        "label": "Website",
+        "url": "https://www.mickschroeder.com"
+      },
       {
         "label": "Source code",
         "url": "https://github.com/mick-schroeder/mickschroeder.com"

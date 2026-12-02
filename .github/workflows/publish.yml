@@ -34,7 +34,7 @@ jobs:
         run: pnpm build
         env:
           # Optional: unset builds without analytics
-          PUBLIC_GTAG_ID: ${{ vars.PUBLIC_GTAG_ID }}
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
 
       # Uploads dist/ as a new version (wrangler.jsonc); it goes live all at once.
       - name: Deploy to Cloudflare

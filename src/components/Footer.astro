@@ -1,16 +1,30 @@
 ---
-import type { Dictionary, Language } from "@/i18n/config";
-import { pathWithLang } from "@/i18n/config";
+import { SiteFooter } from "@/components/site/site-footer"
+import type { Dictionary, Language } from "@/i18n/config"
+import { getRelativeLocaleUrl } from "astro:i18n"
 interface Props {
-  lang: Language;
-  dict: Dictionary;
+  lang: Language
+  dict: Dictionary
+  class?: string
 }
-const { lang, dict } = Astro.props;
+const { lang, dict, class: className = "mt-12" } = Astro.props
 ---
 
-<footer class="mt-12 flex flex-col gap-2 border-t pt-6 text-xs leading-6 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+<SiteFooter
+  current={Astro.site?.origin}
+  privacy={getRelativeLocaleUrl(lang, "privacy-policy")}
+  terms={getRelativeLocaleUrl(lang, "terms")}
+  code="https://github.com/mick-schroeder/mickschroeder.com"
+  labels={{
+    network: dict.footer_network,
+    privacy: dict.privacy_title,
+    terms: dict.terms_title,
+    code: dict.footer_source,
+  }}
+  className={className}
+>
   <p>
-    © {new Date().getFullYear()} Mick Schroeder, LLC. {dict.footer_code}:{" "}
+    {dict.footer_code}:{" "}
     <a
       href="https://opensource.org/licenses/MIT"
       target="_blank"
@@ -27,7 +41,4 @@ const { lang, dict } = Astro.props;
       CC BY-NC 4.0
     </a>
   </p>
-  <p class="shrink-0">
-    <a href={pathWithLang(lang, "/privacy-policy")}>{dict.privacy_title}</a>
-  </p>
-</footer>
+</SiteFooter>
