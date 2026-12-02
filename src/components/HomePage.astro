@@ -1,12 +1,11 @@
 ---
-// One left-aligned column, set mostly in type: a large intro, then projects
-// and contact as ruled sections. Each block fades in after the one above.
+// Styled after movies.mickschroeder.com: full width, set mostly in big
+// display type, with each project beside its screenshot, like a movie's page.
 import { ArrowUpRight } from "lucide-react"
 import Logo from "@/assets/logo-mick-schroeder.svg"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
-import ProjectRow from "@/components/ProjectRow.astro"
-import ThemeToggle from "@/components/ThemeToggle.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
 import { getRelativeLocaleUrl } from "astro:i18n"
 import type { Project } from "@/data/projects"
@@ -21,17 +20,15 @@ interface Props {
 }
 const { lang, dict, projects, socials, email, pathname } = Astro.props
 
-const fade =
-  "animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
-const delay = (step: number) => `animation-delay: ${step * 60}ms`
-const label = "text-sm font-medium text-muted-foreground"
+const heading =
+  "font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl"
 ---
 
-<div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-6">
-  <header class="flex items-center justify-between gap-4 border-b py-3">
+<div class="flex min-h-dvh flex-col">
+  <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a
       href={getRelativeLocaleUrl(lang)}
-      class="inline-flex min-h-10 items-center no-underline"
+      class="inline-flex min-h-10 items-center"
     >
       <Logo
         class="h-4 w-auto"
@@ -40,67 +37,56 @@ const label = "text-sm font-medium text-muted-foreground"
         aria-label="Mick Schroeder"
       />
     </a>
-    <div class="flex items-center gap-1">
-      <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
-      <ThemeToggle dict={dict} />
-    </div>
+    <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
   </header>
 
-  <section class="py-16 sm:py-24" aria-labelledby="intro-heading">
+  <section
+    class="px-4 pt-8 pb-6 sm:px-6 sm:pt-12"
+    aria-labelledby="intro-heading"
+  >
     <h1
       id="intro-heading"
-      class={`text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-7xl ${fade}`}
-      style={delay(0)}
+      class="font-heading text-[clamp(3.25rem,13vw,11rem)] leading-[0.82] font-extrabold tracking-[-0.055em]"
     >
       {dict.hero_greeting}
     </h1>
-    <p
-      class={`mt-8 text-balance text-2xl font-medium leading-tight tracking-tight sm:text-3xl ${fade}`}
-      style={delay(1)}
-    >
+    <p class="mt-6 max-w-4xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
       {dict.hero_heading}
     </p>
-    <p
-      class={`mt-6 max-w-lg leading-relaxed text-muted-foreground ${fade}`}
-      style={delay(2)}
-    >
+    <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
       {dict.intro_eyebrow}. {dict.hero_body}
     </p>
   </section>
 
   <section
     id="projects"
-    class={`border-t pt-6 ${fade}`}
-    style={delay(3)}
+    class="px-4 pt-12 sm:px-6"
     aria-labelledby="projects-heading"
   >
-    <h2 id="projects-heading" class={label}>
+    <h2 id="projects-heading" class={heading}>
       {dict.projects_heading}
     </h2>
-    <ol class="divide-y">
+    <ol class="mt-8 flex flex-col gap-12 sm:gap-16">
       {projects.map((project) => (
-        <ProjectRow project={project} dict={dict} />
+        <ProjectCard project={project} dict={dict} />
       ))}
     </ol>
   </section>
 
   <section
     id="contact"
-    class="border-t pt-6 pb-16"
+    class="px-4 pt-20 sm:px-6"
     aria-labelledby="contact-heading"
   >
-    <h2 id="contact-heading" class={label}>
+    <h2 id="contact-heading" class={heading}>
       {dict.contact_heading}
     </h2>
-    <p class="mt-8 text-3xl font-bold tracking-tight sm:text-4xl">
-      {dict.contact_intro}
-    </p>
-    <p class="mt-3 max-w-lg leading-relaxed text-muted-foreground">
+    <p class="mt-4 max-w-2xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
       {dict.contact_body}
     </p>
     <a
       href={`mailto:${email}`}
-      class="mt-6 inline-block text-xl font-medium tracking-tight sm:text-2xl"
+      class="mt-6 inline-block text-2xl font-bold tracking-tight hover:text-primary sm:text-4xl"
     >
       {email}
     </a>
@@ -111,7 +97,7 @@ const label = "text-sm font-medium text-muted-foreground"
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-medium"
+            class="inline-flex items-center gap-1 font-medium hover:text-primary"
           >
             {item.title}
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -121,5 +107,7 @@ const label = "text-sm font-medium text-muted-foreground"
     </ul>
   </section>
 
-  <Footer lang={lang} dict={dict} class="mt-auto pb-8" />
+  <div class="mt-auto px-4 sm:px-6">
+    <Footer lang={lang} dict={dict} class="mt-16" />
+  </div>
 </div>

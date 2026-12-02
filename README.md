@@ -2,7 +2,7 @@
 
 Personal site for Mick Schroeder, PharmD — Irish-American indie software developer and pharmacist.
 
-Static Astro 7 site with Tailwind CSS 4 and shadcn/ui (base-nova), rendered at build time with no client-side React. Typography is Helvetica, with Inter Tight as the web font fallback.
+Static Astro 7 site with Tailwind CSS 4 and shadcn/ui (base-luma), rendered at build time with no client-side React. Typography is Helvetica, with Inter Tight as the web font fallback.
 
 ## Development
 
@@ -33,7 +33,7 @@ Use `pnpm astro dev stop` or `pnpm astro preview stop` to stop a background serv
 
 The site is English only for now. Irish drafts are kept in `src/locales/ga/` and `src/data/*/ga.json`; to publish them, see the note in `src/i18n/config.ts`. Old `/en/` and `/ga/` links redirect to the English pages (`public/_redirects`).
 
-The theme toggle follows system preferences by default, stores explicit choices under `theme-preference`, and still works when storage is unavailable.
+The site is dark only, black with emerald accents, styled after movies.mickschroeder.com: large display headings, full-width layout, no client-side scripts.
 
 ## Optional analytics
 
@@ -60,7 +60,7 @@ pnpm audit:prod
 
 GitHub Actions runs the same verification on pull requests and pushes to `main`.
 
-With analytics disabled, the theme script is inline; no standalone JavaScript files or Partytown runtime are emitted.
+With analytics disabled, no JavaScript files or Partytown runtime are emitted, apart from the 404 page's back button.
 
 ### Dependency notes
 

@@ -3,10 +3,8 @@ import "@/styles/global.css"
 import Logo from "@/assets/logo-mick-schroeder.svg"
 import { Font } from "astro:assets"
 import { GA4_MEASUREMENT_ID } from "astro:env/server"
-import themeScript from "@/scripts/theme.js?raw"
 import GoogleAnalytics from "@/components/GoogleAnalytics.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
-import ThemeToggle from "@/components/ThemeToggle.astro"
 import { siteConfig } from "@/config/site"
 import type { Dictionary, Language } from "@/i18n/config"
 import { getRelativeLocaleUrl } from "astro:i18n"
@@ -88,7 +86,7 @@ const gaId = GA4_MEASUREMENT_ID
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang} class="dark scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -106,7 +104,8 @@ const gaId = GA4_MEASUREMENT_ID
     )}
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
 
     <meta property="og:title" content={resolvedTitle} />
     {resolvedDescription && (
@@ -145,7 +144,6 @@ const gaId = GA4_MEASUREMENT_ID
       type="application/ld+json"
       set:html={JSON.stringify(ld)}
     />
-    <script is:inline set:html={themeScript} />
   </head>
 
   <body class="min-h-screen bg-background text-foreground antialiased">
@@ -162,34 +160,19 @@ const gaId = GA4_MEASUREMENT_ID
       </main>
     ) : (
       <>
-        <header class="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
-          <div class="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-4 py-3 sm:flex sm:flex-wrap sm:gap-5 sm:px-5 sm:py-4">
-            <a
-              href={homeHref}
-              class="inline-flex min-h-10 items-center text-foreground no-underline transition-colors hover:text-primary hover:no-underline"
-            >
-              <Logo
-                class="h-4 w-auto sm:h-[1.125rem]"
-                fill="currentColor"
-                role="img"
-                aria-label="Mick Schroeder"
-              />
-            </a>
-
-            <div class="flex items-center justify-end gap-1 sm:ml-auto sm:gap-2">
-              <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
-              <ThemeToggle
-                dict={dict}
-                class="text-foreground hover:text-primary"
-              />
-            </div>
-          </div>
+        <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <a href={homeHref} class="inline-flex min-h-10 items-center">
+            <Logo
+              class="h-4 w-auto"
+              fill="currentColor"
+              role="img"
+              aria-label="Mick Schroeder"
+            />
+          </a>
+          <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
         </header>
 
-        <main
-          id="main-content"
-          class="mx-auto w-full max-w-6xl px-5 pb-8 pt-5 sm:px-8"
-        >
+        <main id="main-content" class="px-4 pb-8 sm:px-6">
           <slot />
         </main>
       </>
