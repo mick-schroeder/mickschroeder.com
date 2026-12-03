@@ -5,13 +5,13 @@
     "repo": "https://github.com/mick-schroeder/cite.mickschroeder.com",
     "language": "JavaScript",
     "title": "Citation Generator",
-    "tagline": "Citations and bibliographies, fast",
-    "description": "Bogearraí saor in aisce agus foinse oscailte a mholann lua citithe go huathoibríoch agus a chuidíonn le hinsint fhoinsí a scríobh.",
+    "tagline": "Luanna agus leabharliostaí, go tapa",
+    "description": "Greamaigh nasc, DOI nó ISBN agus faigh lua formáidithe, ansin tóg leabharliosta. Saor in aisce agus foinse oscailte.",
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
     "links": [
       {
-        "label": "Bain triail as",
+        "label": "Suíomh gréasáin",
         "url": "https://cite.mickschroeder.com"
       },
       {
@@ -19,7 +19,9 @@
         "url": "https://github.com/mick-schroeder/cite.mickschroeder.com"
       }
     ],
-    "group": "health"
+    "group": "Cúram sláinte & taighde",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Web"
   },
   {
     "slug": "https://potatogame.mickschroeder.com",
@@ -27,13 +29,13 @@
     "repo": "https://github.com/mick-schroeder/potatogame",
     "language": "Swift",
     "title": "Potato Game",
-    "tagline": "An emoji merging puzzle",
-    "description": "Is cluiche puzail cumaisc emoji bunaithe ar dhomhantarraingt é Potato Game do iOS agus macOS.",
+    "tagline": "Puzal cumaisc emoji",
+    "description": "Puzal cumaisc emoji bunaithe ar dhomhantarraingt do iPhone, iPad agus Mac.",
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
     "links": [
       {
-        "label": "Bain triail as",
+        "label": "Suíomh gréasáin",
         "url": "https://potatogame.mickschroeder.com"
       },
       {
@@ -45,14 +47,16 @@
         "url": "https://apps.apple.com/us/app/potato-game/id6477922776"
       }
     ],
-    "group": "fun"
+    "group": "Spraoi",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "iOS, iPadOS, macOS"
   },
   {
     "slug": "https://github.com/mick-schroeder/RxShortages",
     "repo": "https://github.com/mick-schroeder/RxShortages",
     "title": "RxShortages",
-    "tagline": "Drug shortage information",
-    "description": "Aip ilardáin foinse oscailte do ghannchuidí cógais.",
+    "tagline": "Faisnéis faoi ghanntanais drugaí",
+    "description": "Aip shoghluaiste ilardáin a thug faisnéis do ghairmithe cúraim sláinte faoi ghanntanais drugaí.",
     "icon": "icon-rxshortages.png",
     "screenshot": "screenshot-rxshortages.png",
     "links": [
@@ -61,23 +65,23 @@
         "url": "https://github.com/mick-schroeder/RxShortages"
       }
     ],
-    "group": "health"
+    "group": "Cúram sláinte & taighde"
   },
   {
     "slug": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "repo": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
     "title": "Foclóir Litrithe Leighis",
-    "tagline": "Medical terms for Word",
-    "description": "Foclóir litrithe saor in aisce le téarmaí leighis do Microsoft Word / Office.",
+    "tagline": "Téarmaí leighis do Word",
+    "description": "Foclóir litrithe saor in aisce le téarmaí leighis do Microsoft Word agus Office.",
     "icon": "icon-spell.png",
     "screenshot": "screenshot-spell.png",
     "links": [
       {
-        "label": "Íoslódáil",
+        "label": "Cód foinse",
         "url": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary"
       }
     ],
-    "group": "health"
+    "group": "Cúram sláinte & taighde"
   },
   {
     "slug": "https://news.mickschroeder.com",
@@ -85,17 +89,23 @@
     "repo": "https://github.com/mick-schroeder/news.mickschroeder.com",
     "language": "JavaScript",
     "title": "Shuffle Nuachta",
-    "tagline": "A random great news site",
-    "description": "\"🔀 Shuffle\" le suíomhanna gréasáin is fearr agus is mó tionchair, curtha in eagar ag AI.",
+    "tagline": "Suíomh nuachta den scoth, go randamach",
+    "description": "Cnaipe amháin a sheolann chuig suíomh randamach thú ó na foinsí nuachta is fearr agus is mó tionchar ar an ngréasán.",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
     "links": [
       {
-        "label": "Bain triail as",
+        "label": "Suíomh gréasáin",
         "url": "https://news.mickschroeder.com"
+      },
+      {
+        "label": "Cód foinse",
+        "url": "https://github.com/mick-schroeder/news.mickschroeder.com"
       }
     ],
-    "group": "fun"
+    "group": "Spraoi",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web"
   },
   {
     "slug": "https://movies.mickschroeder.com",
@@ -103,13 +113,13 @@
     "repo": "https://github.com/mick-schroeder/movies.mickschroeder.com",
     "language": "TypeScript",
     "title": "Best Pictures",
-    "tagline": "The year’s best movies, ranked nightly",
+    "tagline": "Scannáin is fearr na bliana, rangaithe gach oíche",
     "description": "Na scannáin is fearr ón 12 mhí atá caite, rangaithe gach oíche ag criticeoir AI.",
     "icon": "icon-movies.png",
     "screenshot": "screenshot-movies.png",
     "links": [
       {
-        "label": "Bain triail as",
+        "label": "Suíomh gréasáin",
         "url": "https://movies.mickschroeder.com"
       },
       {
@@ -117,6 +127,8 @@
         "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
       }
     ],
-    "group": "fun"
+    "group": "Spraoi",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web"
   }
 ]

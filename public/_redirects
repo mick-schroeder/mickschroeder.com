@@ -1,6 +1,3 @@
-# One language for now (see src/i18n/config.ts): send old /ga/ and /en/ links
-# to the English pages
-/ga / 302
-/ga/* /:splat 302
+# English has no prefix: send old /en/ links to the English pages
 /en / 301
 /en/* /:splat 301

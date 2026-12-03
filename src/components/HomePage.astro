@@ -1,7 +1,4 @@
 ---
-// The company's home page, styled after movies.mickschroeder.com: full width,
-// set mostly in big display type. Products first, each beside its screenshot
-// like a movie's page, then about us and contact.
 import { ArrowUpRight } from "lucide-react"
 import Logo from "@/assets/logo-mick-schroeder.svg"
 import Footer from "@/components/Footer.astro"
@@ -10,7 +7,7 @@ import SiteNav from "@/components/SiteNav.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
 import { getRelativeLocaleUrl } from "astro:i18n"
-import { projectGroups, type Project } from "@/data/projects"
+import type { Project } from "@/data/projects"
 import type { SocialItem } from "@/data/socials"
 interface Props {
   lang: Language
@@ -19,31 +16,20 @@ interface Props {
   socials: SocialItem[]
   email: string
   supportEmail: string
-  /** The founder's profile, linked from About us */
   founderUrl: string
-  pathname: string
 }
-const {
-  lang,
-  dict,
-  projects,
-  socials,
-  email,
-  supportEmail,
-  founderUrl,
-  pathname,
-} = Astro.props
-// Products by group; in each, live ones first, then archived ones (no homepage)
-const groups = projectGroups.map((group) => ({
+const { lang, dict, projects, socials, email, supportEmail, founderUrl } =
+  Astro.props
+// Products by group, in the order groups first appear in the data; in each,
+// live ones first, then archived ones (no homepage)
+const groups = [...new Set(projects.map((p) => p.group))].map((group) => ({
   group,
-  name: dict[`group_${group}`],
   projects: [
     ...projects.filter((p) => p.group === group && p.homepage),
     ...projects.filter((p) => p.group === group && !p.homepage),
   ],
 }))
 
-// The support sentence, split around its {email} slot
 const [supportBefore, supportAfter = ""] = dict.support_body.split("{email}")
 
 const heading =
@@ -67,7 +53,7 @@ const heading =
     </a>
     <div class="flex items-center gap-4">
       <SiteNav lang={lang} dict={dict} />
-      <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+      <LanguageSwitcher lang={lang} dict={dict} />
     </div>
   </header>
 
@@ -94,13 +80,13 @@ const heading =
     <h2 id="projects-heading" class={heading}>
       {dict.projects_heading}
     </h2>
-    {groups.map(({ group, name, projects }) => (
-      <section aria-labelledby={`group-${group}`} class="mt-10 sm:mt-14">
+    {groups.map(({ group, projects }, i) => (
+      <section aria-labelledby={`group-${i + 1}`} class="mt-10 sm:mt-14">
         <h3
-          id={`group-${group}`}
+          id={`group-${i + 1}`}
           class="border-b pb-3 text-xl font-bold tracking-tight text-muted-foreground sm:text-2xl"
         >
-          {name}
+          {group}
         </h3>
         <ol class="mt-8 flex flex-col gap-12 sm:gap-16">
           {projects.map((project) => (

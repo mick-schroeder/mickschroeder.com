@@ -19,7 +19,9 @@
         "url": "https://github.com/mick-schroeder/cite.mickschroeder.com"
       }
     ],
-    "group": "health"
+    "group": "Healthcare & research",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Web"
   },
   {
     "slug": "https://potatogame.mickschroeder.com",
@@ -45,7 +47,9 @@
         "url": "https://apps.apple.com/us/app/potato-game/id6477922776"
       }
     ],
-    "group": "fun"
+    "group": "Fun",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "iOS, iPadOS, macOS"
   },
   {
     "slug": "https://github.com/mick-schroeder/RxShortages",
@@ -61,7 +65,7 @@
         "url": "https://github.com/mick-schroeder/RxShortages"
       }
     ],
-    "group": "health"
+    "group": "Healthcare & research"
   },
   {
     "slug": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary",
@@ -77,7 +81,7 @@
         "url": "https://github.com/mick-schroeder/Medical-Spelling-Dictionary"
       }
     ],
-    "group": "health"
+    "group": "Healthcare & research"
   },
   {
     "slug": "https://news.mickschroeder.com",
@@ -99,7 +103,9 @@
         "url": "https://github.com/mick-schroeder/news.mickschroeder.com"
       }
     ],
-    "group": "fun"
+    "group": "Fun",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web"
   },
   {
     "slug": "https://movies.mickschroeder.com",
@@ -121,6 +127,8 @@
         "url": "https://github.com/mick-schroeder/movies.mickschroeder.com"
       }
     ],
-    "group": "fun"
+    "group": "Fun",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web"
   }
 ]

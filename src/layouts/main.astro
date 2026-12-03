@@ -2,14 +2,17 @@
 import "@/styles/global.css"
 import Logo from "@/assets/logo-mick-schroeder.svg"
 import { Font } from "astro:assets"
-import { GA4_MEASUREMENT_ID } from "astro:env/server"
-import GoogleAnalytics from "@/components/GoogleAnalytics.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
 import { siteConfig } from "@/config/site"
-import type { Dictionary, Language } from "@/i18n/config"
-import { getRelativeLocaleUrl } from "astro:i18n"
-import { languages } from "@/i18n/config"
+import {
+  defaultLanguage,
+  languages,
+  pathWithoutLanguage,
+  type Dictionary,
+  type Language,
+} from "@/i18n/config"
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n"
 import { buildOrganizationJsonLd, organizationId } from "@/lib/seo"
 
 interface Props {
@@ -17,7 +20,6 @@ interface Props {
   dict: Dictionary
   title?: string
   description?: string
-  pathname: string
   jsonLd?: Array<Record<string, unknown>>
   robots?: string
   /** Skip the header and page width: the page lays itself out. */
@@ -29,25 +31,24 @@ const {
   dict,
   title,
   description,
-  pathname,
   jsonLd = [],
-  robots = "index,follow",
+  robots = "index,follow,max-image-preview:large",
   bare = false,
 } = Astro.props as Props
 
 const siteUrl = siteConfig.siteUrl.replace(/\/$/, "")
 const resolvedTitle = title
   ? `${title} — ${siteConfig.title}`
-  : `${siteConfig.title} — ${siteConfig.tagline}`
+  : `${siteConfig.title} — ${dict.site_tagline}`
 const resolvedDescription = description || dict.site_description
-const canonicalPath = pathname || "/"
-const canonical = `${siteUrl}${canonicalPath}`
+const canonical = `${siteUrl}${Astro.url.pathname}`
+const path = pathWithoutLanguage(Astro.url.pathname, lang)
 const defaultImage = siteConfig.image || "/images/icon.png"
+const indexable = !robots.startsWith("noindex")
 const imageUrl = defaultImage.startsWith("http")
   ? defaultImage
   : `${siteUrl}${defaultImage}`
-// One language for now: add og:locale:alternate and hreflang links with the second
-const ogLocale = lang === "en" ? "en_US" : lang
+const ogLocales: Record<Language, string> = { en: "en_US", ga: "ga_IE" }
 
 const ldGraph = [
   {
@@ -56,39 +57,13 @@ const ldGraph = [
     url: siteUrl,
     publisher: { "@id": organizationId(siteUrl) },
   },
-  buildOrganizationJsonLd(siteConfig, siteUrl, languages),
-  ...(robots.startsWith("noindex")
-    ? []
-    : [
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: dict.home_label,
-              item: `${siteUrl}${getRelativeLocaleUrl(lang)}`,
-            },
-            ...(title
-              ? [
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: title,
-                    item: canonical,
-                  },
-                ]
-              : []),
-          ],
-        },
-      ]),
+  buildOrganizationJsonLd(siteConfig, siteUrl),
   ...jsonLd,
 ]
 const ld = { "@context": "https://schema.org", "@graph": ldGraph }
 
 const homeHref = getRelativeLocaleUrl(lang)
 const skipLabel = dict["skip_to_content"]
-const gaId = GA4_MEASUREMENT_ID
 ---
 
 <!doctype html>
@@ -103,13 +78,27 @@ const gaId = GA4_MEASUREMENT_ID
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-inter-tight" />
-    {gaId && <GoogleAnalytics measurementId={gaId} />}
     <title>{resolvedTitle}</title>
     {resolvedDescription && (
       <meta name="description" content={resolvedDescription} />
     )}
     <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
+    {indexable && <link rel="canonical" href={canonical} />}
+    {indexable &&
+      languages.map((lng) => (
+        <link
+          rel="alternate"
+          hreflang={lng}
+          href={getAbsoluteLocaleUrl(lng, path)}
+        />
+      ))}
+    {indexable && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={getAbsoluteLocaleUrl(defaultLanguage, path)}
+      />
+    )}
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
 
@@ -121,10 +110,17 @@ const gaId = GA4_MEASUREMENT_ID
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={siteConfig.title} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(siteConfig.imageWidth)} />
+    <meta property="og:image:height" content={String(siteConfig.imageHeight)} />
     {resolvedDescription && (
       <meta property="og:image:alt" content={resolvedDescription} />
     )}
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {languages
+      .filter((lng) => lng !== lang)
+      .map((lng) => (
+        <meta property="og:locale:alternate" content={ogLocales[lng]} />
+      ))}
 
     <meta name="twitter:card" content="summary_large_image" />
     {siteConfig.social.twitter && (
@@ -177,7 +173,7 @@ const gaId = GA4_MEASUREMENT_ID
           </a>
           <div class="flex items-center gap-4">
             <SiteNav lang={lang} dict={dict} />
-            <LanguageSwitcher lang={lang} dict={dict} pathname={pathname} />
+            <LanguageSwitcher lang={lang} dict={dict} />
           </div>
         </header>
 

@@ -2,11 +2,11 @@ export const siteConfig = {
   title: "mick schroeder",
   description:
     "An indie software company making apps for healthcare, research and fun.",
-  /** After the name in the home page's title */
-  tagline: "indie software for healthcare, research and fun",
   siteUrl: "https://www.mickschroeder.com",
   author: "Mick Schroeder",
   image: "/images/og-card.png",
+  imageWidth: 1200,
+  imageHeight: 630,
   social: {
     twitter: "@mick_schroeder",
     github: "mick-schroeder",
@@ -19,7 +19,6 @@ export const siteConfig = {
     legalName: "Mick Schroeder, LLC",
     logo: "/images/icon.png",
   },
-  /** The company's founder */
   person: {
     fullName: "Mick Schroeder, Pharm.D.",
     givenName: "Michael",
@@ -36,7 +35,6 @@ export const siteConfig = {
   },
 } as const
 
-/** The founder's LinkedIn profile */
 export const linkedinUrl = `https://www.linkedin.com/in/${siteConfig.social.linkedin}/`
 
 export type SiteConfig = typeof siteConfig

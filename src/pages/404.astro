@@ -5,13 +5,11 @@ import { buttonVariants } from "@/components/ui/button"
 
 const lang = defaultLanguage
 const dict = getDictionary(lang)
-const pathname = Astro.url.pathname
 ---
 
 <MainLayout
   lang={lang}
   dict={dict}
-  pathname={pathname}
   title="404"
   description={dict["not_found_body"]}
   robots="noindex,follow"

@@ -1,11 +1,9 @@
 import en from "../locales/en/common.json"
 import ga from "../locales/ga/common.json"
 
-// Published languages. Irish (ga) is drafted in src/locales/ga and
-// src/data/*/ga.json but stays off until the translation is checked; to turn
-// it on, add "ga" here and to i18n.locales in astro.config.ts, add
-// src/pages/[lang]/ routes, and build links with astro:i18n.
-export const languages = ["en"] as const
+// Keep in step with i18n.locales in astro.config.ts and the folders in
+// src/pages (one per language other than English)
+export const languages = ["en", "ga"] as const
 export type Language = (typeof languages)[number]
 export const defaultLanguage: Language = "en"
 
@@ -23,4 +21,17 @@ export function getDictionary(lang: string | undefined | null): Dictionary {
     ? (lang as Language)
     : defaultLanguage
   return dictionaries[match] ?? en
+}
+
+/** The page's language, from Astro.currentLocale */
+export function getLanguage(locale: string | undefined): Language {
+  return languages.includes(locale as Language)
+    ? (locale as Language)
+    : defaultLanguage
+}
+
+/** A page's path without its language prefix: /ga/terms/ is /terms/ */
+export function pathWithoutLanguage(pathname: string, lang: Language) {
+  if (lang === defaultLanguage) return pathname
+  return pathname.slice(lang.length + 1) || "/"
 }

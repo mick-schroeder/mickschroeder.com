@@ -1,17 +1,15 @@
 ---
-// The privacy policy and terms pages, shared by every Mick Schroeder site.
-// Written in English; pages in other languages say so and link to English.
 import MainLayout from "@/layouts/main.astro"
 import Footer from "@/components/Footer.astro"
 import { getRelativeLocaleUrl } from "astro:i18n"
-import { defaultLanguage, getDictionary, type Language } from "@/i18n/config"
+import { defaultLanguage, getDictionary, getLanguage } from "@/i18n/config"
 import * as privacy from "@/data/legal/privacy-policy.md"
 import * as terms from "@/data/legal/terms.md"
 interface Props {
-  lang: Language
   page: "privacy" | "terms"
 }
-const { lang, page } = Astro.props
+const { page } = Astro.props
+const lang = getLanguage(Astro.currentLocale)
 const dict = getDictionary(lang)
 // The text is in src/data/legal/*.md; its frontmatter has the "updated" date
 const doc =
@@ -39,7 +37,6 @@ const updated = new Intl.DateTimeFormat(lang === "en" ? "en-US" : lang, {
 <MainLayout
   lang={lang}
   dict={dict}
-  pathname={Astro.url.pathname}
   title={doc.title}
   description={doc.description}
 >

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Button, Card, and Badge styles in `src/components/ui/` are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui).
+Components in `src/components/ui/` are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui).
 
 ## shadcn/ui
 

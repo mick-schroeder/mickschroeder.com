@@ -1,7 +1,7 @@
 ---
 # The one privacy policy for every Mick Schroeder site; the others link here.
-# Kept to what the law and Google's AdSense and Analytics terms require.
-updated: "2026-12-02"
+# Kept to what the law and Google's AdSense terms require.
+updated: "2026-12-03"
 ---
 
 This policy explains how Mick Schroeder, LLC handles information on the websites it runs.
@@ -12,7 +12,7 @@ The sites are hosted by Cloudflare. Cloudflare receives standard technical infor
 
 ## Cookies, analytics and advertising
 
-The sites may use cookies and similar technologies, including Cloudflare Web Analytics and Google Analytics to measure use and Google AdSense to show ads. Learn how Cloudflare handles information in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+The sites may use cookies and similar technologies, including Cloudflare Web Analytics to measure use and, on some sites, Google AdSense to show ads. Learn how Cloudflare handles information in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on those visits. You can opt out of personalised advertising in [Google's Ads Settings](https://adssettings.google.com/) or at [aboutads.info](https://www.aboutads.info/choices).
 

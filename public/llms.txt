@@ -1,0 +1,17 @@
+# mick schroeder
+
+> An indie software company making open-source software for healthcare, research and fun. Mick Schroeder, LLC, founded by Mick Schroeder, PharmD.
+
+## Products
+
+- [Citation Generator](https://cite.mickschroeder.com): Paste a link, DOI or ISBN and get a formatted citation, then build a bibliography.
+- [Potato Game](https://potatogame.mickschroeder.com): A gravity-based emoji merging puzzle for iPhone, iPad and Mac.
+- [News Shuffle](https://news.mickschroeder.com): Sends you to a random site from the best news sources on the web.
+- [Best Pictures](https://movies.mickschroeder.com): The best movies of the past 12 months, ranked every night by an AI critic.
+- [RxShortages](https://github.com/mick-schroeder/RxShortages): An archived mobile app with drug shortage information for health care professionals.
+- [Medical Spelling Dictionary](https://github.com/mick-schroeder/Medical-Spelling-Dictionary): A free medical spelling dictionary for Microsoft Word and Office.
+
+## Contact
+
+- Email: contact@mickschroeder.com
+- Source code: https://github.com/mick-schroeder

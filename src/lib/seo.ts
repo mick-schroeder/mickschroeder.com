@@ -12,13 +12,14 @@ export type SoftwareProject = Pick<
   | "homepage"
   | "language"
   | "license"
+  | "applicationCategory"
+  | "operatingSystem"
 >
 
-/** The company's node id, for other nodes to point at */
 export const organizationId = (siteUrl: string) =>
   `${siteUrl.replace(/\/$/, "")}/#organization`
 
-export function buildSoftwareSourceCodeJsonLd(
+export function buildSoftwareJsonLd(
   projects: SoftwareProject[],
   siteUrl: string
 ): Record<string, unknown>[] {
@@ -29,6 +30,7 @@ export function buildSoftwareSourceCodeJsonLd(
       : []
     const repoLink = project.repo || undefined
     const liveUrl = project.homepage || undefined
+    const url = liveUrl || repoLink || base
     const icon = project.icon || ""
     const absoluteImage = new URL(resolveProjectAsset(icon).src, `${base}/`)
       .href
@@ -38,27 +40,36 @@ export function buildSoftwareSourceCodeJsonLd(
         ...(repoLink ? [repoLink] : []),
         ...(liveUrl ? [liveUrl] : []),
       ]),
-    ]
-    return {
-      "@type": "SoftwareSourceCode",
+    ].filter((link) => link !== url)
+    const common = {
       name: project.title,
       description: project.description,
-      url: liveUrl || repoLink || base,
+      url,
+      author: { "@id": organizationId(base) },
+      image: absoluteImage,
+      ...(sameAs.length ? { sameAs } : {}),
+    }
+    if (project.applicationCategory)
+      return {
+        "@type": "SoftwareApplication",
+        ...common,
+        applicationCategory: project.applicationCategory,
+        operatingSystem: project.operatingSystem,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      }
+    return {
+      "@type": "SoftwareSourceCode",
+      ...common,
       codeRepository: repoLink,
       programmingLanguage: project.language,
       license: project.license,
-      author: { "@id": organizationId(base) },
-      image: absoluteImage,
-      sameAs,
     }
   })
 }
 
-/** The company, with its founder */
 export function buildOrganizationJsonLd(
   site: SiteConfig,
-  siteUrl: string,
-  languages: readonly string[]
+  siteUrl: string
 ): Record<string, unknown> {
   const base = siteUrl.replace(/\/$/, "")
   return {
@@ -75,18 +86,14 @@ export function buildOrganizationJsonLd(
       contactType: "customer support",
       email: site.social.support,
     },
-    founder: buildPersonJsonLd(site, languages),
+    founder: buildPersonJsonLd(site),
   }
 }
 
-function buildPersonJsonLd(
-  site: SiteConfig,
-  languages: readonly string[]
-): Record<string, unknown> {
-  const langName: Record<string, string> = { en: "English", ga: "Irish" }
+function buildPersonJsonLd(site: SiteConfig): Record<string, unknown> {
   const sameAs = [
     site.social.twitter
-      ? `https://twitter.com/${site.social.twitter.replace(/^@/, "")}`
+      ? `https://x.com/${site.social.twitter.replace(/^@/, "")}`
       : undefined,
     site.social.github ? `https://github.com/${site.social.github}` : undefined,
     site.social.linkedin ? linkedinUrl : undefined,
@@ -100,7 +107,6 @@ function buildPersonJsonLd(
     alternateName: site.person?.alternateName,
     jobTitle: site.person?.jobTitle,
     sameAs,
-    knowsLanguage: languages.map((lng) => langName[lng] || lng),
     alumniOf: (site.person?.alumniOf || []).map((a) => ({
       "@type": "EducationalOrganization",
       name: a.name,
