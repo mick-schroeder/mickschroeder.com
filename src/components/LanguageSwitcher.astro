@@ -18,7 +18,7 @@ const path = pathWithoutLanguage(Astro.url.pathname, lang)
         lang={lng}
         hreflang={lng}
         aria-current={lng === lang ? "page" : undefined}
-        class="inline-flex min-h-10 items-center px-2 text-sm"
+        class="inline-flex min-h-10 items-center px-2 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
       >
         {lng.toUpperCase()}
       </a>

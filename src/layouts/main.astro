@@ -1,9 +1,9 @@
 ---
 import "@/styles/global.css"
-import Logo from "@/assets/logo-mick-schroeder.svg"
 import { Font } from "astro:assets"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
+import { SiteBar } from "@/components/site/site-bar"
 import { siteConfig } from "@/config/site"
 import {
   defaultLanguage,
@@ -156,25 +156,21 @@ const skipLabel = dict["skip_to_content"]
       {skipLabel}
     </a>
 
+    <SiteBar
+      current={Astro.site?.origin}
+      home={homeHref}
+      label={dict.footer_network}
+    />
+
     {bare ? (
       <main id="main-content">
         <slot />
       </main>
     ) : (
       <>
-        <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <a href={homeHref} class="inline-flex min-h-10 items-center">
-            <Logo
-              class="h-4 w-auto"
-              fill="currentColor"
-              role="img"
-              aria-label="Mick Schroeder"
-            />
-          </a>
-          <div class="flex items-center gap-4">
-            <SiteNav lang={lang} dict={dict} />
-            <LanguageSwitcher lang={lang} dict={dict} />
-          </div>
+        <header class="flex items-center justify-end gap-4 px-4 py-3 sm:px-6">
+          <SiteNav lang={lang} dict={dict} />
+          <LanguageSwitcher lang={lang} dict={dict} />
         </header>
 
         <main id="main-content" class="px-4 pb-8 sm:px-6">

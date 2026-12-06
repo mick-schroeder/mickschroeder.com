@@ -12,6 +12,7 @@ const { lang, dict, class: className = "mt-12" } = Astro.props
 
 <SiteFooter
   current={Astro.site?.origin}
+  home={getRelativeLocaleUrl(lang)}
   privacy={getRelativeLocaleUrl(lang, "privacy-policy")}
   terms={getRelativeLocaleUrl(lang, "terms")}
   code="https://github.com/mick-schroeder/mickschroeder.com"

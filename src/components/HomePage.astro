@@ -1,12 +1,10 @@
 ---
 import { ArrowUpRight } from "lucide-react"
-import Logo from "@/assets/logo-mick-schroeder.svg"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
-import { getRelativeLocaleUrl } from "astro:i18n"
 import type { Project } from "@/data/projects"
 import type { SocialItem } from "@/data/socials"
 interface Props {
@@ -37,24 +35,9 @@ const heading =
 ---
 
 <div class="flex min-h-dvh flex-col">
-  <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <a
-      href={getRelativeLocaleUrl(lang)}
-      class="invisible inline-flex min-h-10 items-center"
-      aria-hidden="true"
-      tabindex="-1"
-    >
-      <Logo
-        class="h-4 w-auto"
-        fill="currentColor"
-        role="img"
-        aria-label="Mick Schroeder"
-      />
-    </a>
-    <div class="flex items-center gap-4">
-      <SiteNav lang={lang} dict={dict} />
-      <LanguageSwitcher lang={lang} dict={dict} />
-    </div>
+  <header class="flex items-center justify-end gap-4 px-4 py-3 sm:px-6">
+    <SiteNav lang={lang} dict={dict} />
+    <LanguageSwitcher lang={lang} dict={dict} />
   </header>
 
   <section
@@ -133,7 +116,7 @@ const heading =
     <p class="mt-4 max-w-2xl text-muted-foreground">{dict.contact_body}</p>
     <a
       href={`mailto:${email}`}
-      class="mt-6 inline-block text-2xl font-bold tracking-tight hover:text-primary sm:text-4xl"
+      class="mt-6 inline-block text-xl font-bold min-[360px]:text-2xl tracking-tight hover:text-primary sm:text-4xl"
     >
       {email}
     </a>
