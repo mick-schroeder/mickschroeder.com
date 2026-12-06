@@ -13,6 +13,8 @@ interface Props {
   home?: string | undefined
   /** The navigation's accessible name, in the page's language. */
   label?: string | undefined
+  /** Centre the links, for sites with centred footers. */
+  center?: boolean
   className?: string
 }
 
@@ -20,11 +22,14 @@ export function SiteNetwork({
   current,
   home,
   label = "Mick Schroeder's sites",
+  center = false,
   className = "",
 }: Props) {
   return (
     <nav aria-label={label} className={className}>
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+      <ul
+        className={`flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground ${center ? "justify-center" : ""}`}
+      >
         {NETWORK.map((site) => {
           const here = current === new URL(site.url).origin
           return (

@@ -2,6 +2,7 @@
 import MainLayout from "@/layouts/main.astro"
 import { defaultLanguage, getDictionary } from "@/i18n/config"
 import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const lang = defaultLanguage
 const dict = getDictionary(lang)
@@ -26,7 +27,7 @@ const dict = getDictionary(lang)
       <button
         type="button"
         data-slot="button"
-        class={buttonVariants({ variant: "outline", size: "lg" })}
+        class={cn(buttonVariants({ variant: "outline", size: "lg" }))}
         data-go-back
       >
         {dict["not_found_cta_back"]}

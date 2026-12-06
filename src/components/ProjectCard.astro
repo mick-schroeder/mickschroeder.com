@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { resolveProjectAsset } from "@/lib/project-assets"
 import type { Dictionary } from "@/i18n/config"
 import type { Project } from "@/data/projects"
+import { cn } from "@/lib/utils"
 interface Props {
   project: Project
   dict: Dictionary
@@ -70,7 +71,7 @@ const icon = resolveProjectAsset(project.icon)
           target="_blank"
           rel="noopener noreferrer"
           data-slot="button"
-          class={buttonVariants({ variant: "outline", size: "sm" })}
+          class={cn(buttonVariants({ variant: "outline", size: "sm" }))}
         >
           {link.label}
           <ArrowUpRight aria-hidden="true" />
