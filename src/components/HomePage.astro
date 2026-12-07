@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
+import { SiteEmail } from "@/components/site/site-email"
 import { SiteTitle } from "@/components/site/site-title"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
@@ -14,11 +15,9 @@ interface Props {
   projects: Project[]
   socials: SocialItem[]
   email: string
-  supportEmail: string
   founderUrl: string
 }
-const { lang, dict, projects, socials, email, supportEmail, founderUrl } =
-  Astro.props
+const { lang, dict, projects, socials, email, founderUrl } = Astro.props
 // Products by group, in the order groups first appear in the data; in each,
 // live ones first, then archived ones (no homepage)
 const groups = [...new Set(projects.map((p) => p.group))].map((group) => ({
@@ -29,7 +28,7 @@ const groups = [...new Set(projects.map((p) => p.group))].map((group) => ({
   ],
 }))
 
-const [supportBefore, supportAfter = ""] = dict.support_body.split("{email}")
+const [contactBefore, contactAfter = ""] = dict.contact_body.split("{email}")
 
 const heading =
   "font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl"
@@ -100,30 +99,21 @@ const heading =
     </p>
   </section>
 
-  <section
-    id="contact"
-    class="px-4 pt-20 sm:px-6"
-    aria-labelledby="contact-heading"
-  >
-    <h2 id="contact-heading" class={heading}>
-      {dict.contact_heading}
+  <section id="help" class="px-4 pt-20 sm:px-6" aria-labelledby="help-heading">
+    <h2 id="help-heading" class={heading}>
+      {dict.help_heading}
     </h2>
-    <p class="mt-4 max-w-2xl text-muted-foreground">{dict.contact_body}</p>
-    <a
-      href={`mailto:${email}`}
-      class="mt-6 inline-block text-xl font-bold min-[360px]:text-2xl tracking-tight hover:text-primary sm:text-4xl"
-    >
-      {email}
-    </a>
+    <p class="mt-4 max-w-2xl text-muted-foreground">{dict.help_body}</p>
+    <SiteEmail />
     <p class="mt-4 text-muted-foreground">
-      {supportBefore}
+      {contactBefore}
       <a
-        href={`mailto:${supportEmail}`}
+        href={`mailto:${email}`}
         class="font-medium text-foreground hover:text-primary"
       >
-        {supportEmail}
+        {email}
       </a>
-      {supportAfter}
+      {contactAfter}
     </p>
     <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
       {socials.map((item) => (

@@ -11,7 +11,8 @@
 - [RxShortages](https://github.com/mick-schroeder/RxShortages): An archived mobile app with drug shortage information for health care professionals.
 - [Medical Spelling Dictionary](https://github.com/mick-schroeder/Medical-Spelling-Dictionary): A free medical spelling dictionary for Microsoft Word and Office.
 
-## Contact
+## Help
 
-- Email: contact@mickschroeder.com
+- Help with an app or site: support@mickschroeder.com
+- Anything else: contact@mickschroeder.com
 - Source code: https://github.com/mick-schroeder

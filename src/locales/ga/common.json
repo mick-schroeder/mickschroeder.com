@@ -1,8 +1,8 @@
 {
   "hero_heading": "Comhlacht bogearraí neamhspleách a dhéanann bogearraí foinse oscailte don chúram sláinte, don taighde agus don spraoi.",
   "projects_heading": "Táirgí",
-  "contact_heading": "Teagmháil",
-  "contact_body": "Seol ríomhphost chugainn faoi rud ar bith.",
+  "help_heading": "Cabhair",
+  "help_body": "An bhfuil cabhair uait le ceann dár n-aipeanna nó dár suíomhanna? Seol ríomhphost chugainn.",
   "language_switcher_label": "Roghnaigh teanga",
   "not_found_heading": "Níor aimsíodh an leathanach",
   "not_found_body": "Tá brón orainn, níor aimsíomar an méid a bhí á lorg agat.",
@@ -26,9 +26,9 @@
   "legal_updated": "Nuashonraithe go deireanach",
   "legal_english_note": "Tá an téacs iomlán i mBéarla thíos.",
   "legal_english_link": "Léigh an leagan Béarla",
-  "about_heading": "Fúinn",
+  "about_heading": "Eolas",
   "about_body": "Tógaimid agus reáchtálaimid na haipeanna thuas, agus cuirimid comhairle ar chórais sláinte faoi theicneolaíocht a úsáid go maith.",
   "about_founder": "Bunaithe ag Mick Schroeder, PharmD, cógaiseoir agus forbróir bogearraí Éireannach-Meiriceánach.",
   "about_founder_link": "Mick ar LinkedIn",
-  "support_body": "An bhfuil cabhair uait le ceann dár n-aipeanna? Seol ríomhphost chuig {email}."
+  "contact_body": "Maidir le haon rud eile, seol ríomhphost chuig {email}."
 }

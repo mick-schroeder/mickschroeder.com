@@ -1,8 +1,8 @@
 {
   "hero_heading": "An indie software company making open-source software for healthcare, research and fun.",
   "projects_heading": "Products",
-  "contact_heading": "Contact",
-  "contact_body": "Email us about anything.",
+  "help_heading": "Help",
+  "help_body": "Need help with one of our apps or sites? Email us.",
   "language_switcher_label": "Select language",
   "not_found_heading": "Not found",
   "not_found_body": "Sorry, we couldn’t find what you were looking for.",
@@ -26,9 +26,9 @@
   "legal_updated": "Last updated",
   "legal_english_note": "The full text is in English below.",
   "legal_english_link": "Read the English version",
-  "about_heading": "About us",
+  "about_heading": "About",
   "about_body": "We build and run the apps above, and consult with health systems on using technology well.",
   "about_founder": "Founded by Mick Schroeder, PharmD, an Irish-American pharmacist and software developer.",
   "about_founder_link": "Mick on LinkedIn",
-  "support_body": "Need help with one of our apps? Email {email}."
+  "contact_body": "For anything else, email {email}."
 }

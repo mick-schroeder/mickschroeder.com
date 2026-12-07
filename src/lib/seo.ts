@@ -1,3 +1,4 @@
+import { OWNER } from "@/components/site/network"
 import { resolveProjectAsset } from "@/lib/project-assets"
 import type { Project } from "@/data/projects"
 import { linkedinUrl, type SiteConfig } from "@/config/site"
@@ -84,7 +85,7 @@ export function buildOrganizationJsonLd(
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: site.social.support,
+      email: OWNER.support,
     },
     founder: buildPersonJsonLd(site),
   }

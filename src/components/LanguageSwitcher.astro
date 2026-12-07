@@ -1,4 +1,5 @@
 ---
+import { LanguageMenu } from "@/components/language-menu"
 import { getRelativeLocaleUrl } from "astro:i18n"
 import type { Dictionary, Language } from "@/i18n/config"
 import { languages, pathWithoutLanguage } from "@/i18n/config"
@@ -10,18 +11,12 @@ const { lang, dict } = Astro.props
 const path = pathWithoutLanguage(Astro.url.pathname, lang)
 ---
 
-{languages.length > 1 && (
-  <nav aria-label={dict.language_switcher_label} class="flex gap-1">
-    {languages.map((lng) => (
-      <a
-        href={getRelativeLocaleUrl(lng, path)}
-        lang={lng}
-        hreflang={lng}
-        aria-current={lng === lang ? "page" : undefined}
-        class="inline-flex min-h-10 items-center px-2 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
-      >
-        {lng.toUpperCase()}
-      </a>
-    ))}
-  </nav>
-)}
+<LanguageMenu
+  client:load
+  current={lang}
+  label={dict.language_switcher_label}
+  links={languages.map((lng) => ({
+    lang: lng,
+    href: getRelativeLocaleUrl(lng, path),
+  }))}
+/>

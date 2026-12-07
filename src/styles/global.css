@@ -47,7 +47,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Helvetica Neue", Helvetica, var(--font-inter-tight);
+  /* Helvetica Neue on Apple devices, Inter Tight elsewhere. Not plain Helvetica:
+     Windows swaps in Arial for it. */
+  --font-sans: "Helvetica Neue", var(--font-inter-tight);
   --font-mono: "SFMono-Regular", Consolas, monospace;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

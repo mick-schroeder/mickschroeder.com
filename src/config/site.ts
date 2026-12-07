@@ -12,7 +12,6 @@ export const siteConfig = {
     github: "mick-schroeder",
     linkedin: "schroedermick",
     email: "contact@mickschroeder.com",
-    support: "support@mickschroeder.com",
   },
   organization: {
     name: "mick schroeder",
