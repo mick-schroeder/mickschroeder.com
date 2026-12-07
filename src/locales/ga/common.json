@@ -1,5 +1,6 @@
 {
-  "hero_heading": "Comhlacht bogearraí neamhspleách a dhéanann bogearraí foinse oscailte don chúram sláinte, don taighde agus don spraoi.",
+  "hero_heading": "Comhlacht bogearraí neamhspleách a dhéanann bogearraí foinse oscailte {focus}.",
+  "hero_focus": "don chúram sláinte, don taighde agus don spraoi",
   "projects_heading": "Táirgí",
   "help_heading": "Cabhair",
   "help_body": "An bhfuil cabhair uait le ceann dár n-aipeanna nó dár suíomhanna? Seol ríomhphost chugainn.",

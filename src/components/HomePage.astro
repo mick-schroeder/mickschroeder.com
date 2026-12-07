@@ -1,10 +1,12 @@
 ---
+import { createElement, Fragment as ReactFragment } from "react"
 import { ArrowUpRight } from "lucide-react"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
 import { SiteEmail } from "@/components/site/site-email"
 import { SiteTitle } from "@/components/site/site-title"
+import ArchivedProject from "@/components/ArchivedProject.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
 import type { Project } from "@/data/projects"
@@ -18,20 +20,30 @@ interface Props {
   founderUrl: string
 }
 const { lang, dict, projects, socials, email, founderUrl } = Astro.props
-// Products by group, in the order groups first appear in the data; in each,
-// live ones first, then archived ones (no homepage)
-const groups = [...new Set(projects.map((p) => p.group))].map((group) => ({
+// Live products by group, in the order groups first appear in the data, then
+// the archived ones (no homepage) in a short list of their own
+const live = projects.filter((p) => p.homepage)
+const archived = projects.filter((p) => !p.homepage)
+const groups = [...new Set(live.map((p) => p.group))].map((group) => ({
   group,
-  projects: [
-    ...projects.filter((p) => p.group === group && p.homepage),
-    ...projects.filter((p) => p.group === group && !p.homepage),
-  ],
+  projects: live.filter((p) => p.group === group),
 }))
+
+const [introBefore, introAfter = ""] = dict.hero_heading.split("{focus}")
+const intro = createElement(
+  ReactFragment,
+  null,
+  introBefore,
+  createElement("span", { className: "text-primary" }, dict.hero_focus),
+  introAfter
+)
 
 const [contactBefore, contactAfter = ""] = dict.contact_body.split("{email}")
 
 const heading =
   "font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl"
+const groupHeading =
+  "border-b pb-3 text-xl font-bold tracking-tight text-muted-foreground sm:text-2xl"
 ---
 
 <div class="flex min-h-dvh flex-col">
@@ -45,7 +57,7 @@ const heading =
       id="intro-heading"
       owner={null}
       title={dict.hero_greeting}
-      description={dict.hero_heading}
+      description={intro}
     />
   </section>
 
@@ -59,19 +71,28 @@ const heading =
     </h2>
     {groups.map(({ group, projects }, i) => (
       <section aria-labelledby={`group-${i + 1}`} class="mt-10 sm:mt-14">
-        <h3
-          id={`group-${i + 1}`}
-          class="border-b pb-3 text-xl font-bold tracking-tight text-muted-foreground sm:text-2xl"
-        >
+        <h3 id={`group-${i + 1}`} class={groupHeading}>
           {group}
         </h3>
-        <ol class="mt-8 flex flex-col gap-12 sm:gap-16">
+        <ol class="mt-8 flex flex-col gap-16 lg:gap-20">
           {projects.map((project) => (
-            <ProjectCard project={project} dict={dict} />
+            <ProjectCard project={project} />
           ))}
         </ol>
       </section>
     ))}
+    {archived.length > 0 && (
+      <section aria-labelledby="archived-heading" class="mt-16 lg:mt-20">
+        <h3 id="archived-heading" class={groupHeading}>
+          {dict.project_archive}
+        </h3>
+        <ul class="divide-y">
+          {archived.map((project) => (
+            <ArchivedProject project={project} />
+          ))}
+        </ul>
+      </section>
+    )}
   </section>
 
   <section

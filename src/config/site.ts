@@ -4,7 +4,7 @@ export const siteConfig = {
     "An indie software company making apps for healthcare, research and fun.",
   siteUrl: "https://www.mickschroeder.com",
   author: "Mick Schroeder",
-  image: "/images/og-card.png",
+  image: "/og-card.png",
   imageWidth: 1200,
   imageHeight: 630,
   social: {

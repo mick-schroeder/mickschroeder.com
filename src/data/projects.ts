@@ -9,6 +9,8 @@ export type Project = {
   tagline: string
   description: string
   group: string
+  /** Its accent: --brand-… in global.css */
+  brand?: "news" | "movies" | "cite" | "potato"
   icon: string
   screenshot?: string
   links: ProjectLink[]

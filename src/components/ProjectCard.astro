@@ -1,48 +1,32 @@
 ---
 import { Picture } from "astro:assets"
 import { ArrowUpRight } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { resolveProjectAsset } from "@/lib/project-assets"
-import type { Dictionary } from "@/i18n/config"
 import type { Project } from "@/data/projects"
 import { cn } from "@/lib/utils"
 interface Props {
   project: Project
-  dict: Dictionary
 }
-const { project, dict } = Astro.props
+const { project } = Astro.props
 const href = project.homepage ?? project.links[0]?.url ?? project.repo
 const image = resolveProjectAsset(project.screenshot ?? project.icon)
 const icon = resolveProjectAsset(project.icon)
+// The product's own accent from the palette in global.css, in place of this site's
+const accent = project.brand && `--primary: var(--brand-${project.brand})`
 ---
 
-<li class="flex items-start gap-4 sm:gap-6">
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    tabindex="-1"
-    aria-hidden="true"
-    class="relative w-24 shrink-0 overflow-hidden rounded-sm bg-muted sm:w-40"
-  >
-    <Picture
-      src={image}
-      alt=""
-      widths={[160, 320].filter((width) => width <= image.width)}
-      sizes="(min-width: 640px) 160px, 96px"
-      formats={["avif", "webp"]}
-      class="aspect-[37/40] size-full object-cover object-top"
-      loading="lazy"
-    />
-  </a>
-  <div class="min-w-0 flex-1">
+<li
+  class="grid items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12"
+  style={accent}
+>
+  <div class="min-w-0">
     <h4 class="font-heading text-[clamp(1.75rem,5vw,3.5rem)] leading-[0.9] font-extrabold tracking-[-0.05em] text-balance">
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-3 hover:text-primary"
+        class="inline-flex items-center gap-3 decoration-4 underline-offset-8 hover:text-primary hover:underline"
       >
         <Picture
           src={icon}
@@ -57,12 +41,9 @@ const icon = resolveProjectAsset(project.icon)
         {project.title}
       </a>
     </h4>
-    <p class="mt-3 text-lg font-medium sm:text-xl">{project.tagline}</p>
-    {!project.homepage && (
-      <Badge variant="secondary" className="mt-3">
-        {dict.project_archive}
-      </Badge>
-    )}
+    <p class="mt-3 text-lg font-medium text-primary sm:text-xl">
+      {project.tagline}
+    </p>
     <p class="mt-2 max-w-2xl text-muted-foreground">{project.description}</p>
     <div class="mt-4 flex flex-wrap gap-2">
       {project.links.map((link) => (
@@ -79,4 +60,22 @@ const icon = resolveProjectAsset(project.icon)
       ))}
     </div>
   </div>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    tabindex="-1"
+    aria-hidden="true"
+    class="w-full max-w-4xl overflow-hidden border lg:justify-self-end"
+  >
+    <Picture
+      src={image}
+      alt=""
+      widths={[480, 960, 1440, 1920].filter((width) => width <= image.width)}
+      sizes="(min-width: 1536px) 896px, (min-width: 1024px) 58vw, 96vw"
+      formats={["avif", "webp"]}
+      class="aspect-3/2 w-full object-cover object-top"
+      loading="lazy"
+    />
+  </a>
 </li>

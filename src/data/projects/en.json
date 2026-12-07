@@ -7,6 +7,7 @@
     "title": "Citation Generator",
     "tagline": "Citations and bibliographies, fast",
     "description": "Paste a link, DOI or ISBN and get a formatted citation, then build a bibliography. Free and open source.",
+    "brand": "cite",
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
     "links": [
@@ -31,6 +32,7 @@
     "title": "Potato Game",
     "tagline": "An emoji merging puzzle",
     "description": "A gravity-based emoji merging puzzle for iPhone, iPad and Mac.",
+    "brand": "potato",
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
     "links": [
@@ -58,7 +60,6 @@
     "tagline": "Drug shortage information",
     "description": "A cross-platform mobile app that gave health care professionals information about drug shortages.",
     "icon": "icon-rxshortages.png",
-    "screenshot": "screenshot-rxshortages.png",
     "links": [
       {
         "label": "Source code",
@@ -74,7 +75,6 @@
     "tagline": "Medical terms for Word",
     "description": "A free spelling dictionary of medical terms for Microsoft Word and Office.",
     "icon": "icon-spell.png",
-    "screenshot": "screenshot-spell.png",
     "links": [
       {
         "label": "Source code",
@@ -91,6 +91,7 @@
     "title": "News Shuffle",
     "tagline": "A random great news site",
     "description": "One button that sends you to a random site from the best and most influential news sources on the web.",
+    "brand": "news",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
     "links": [
@@ -115,6 +116,7 @@
     "title": "Best Pictures",
     "tagline": "The year’s best movies, ranked nightly",
     "description": "The best movies of the past 12 months, ranked every night by an AI critic.",
+    "brand": "movies",
     "icon": "icon-movies.png",
     "screenshot": "screenshot-movies.png",
     "links": [

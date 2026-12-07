@@ -1,5 +1,6 @@
 {
-  "hero_heading": "An indie software company making open-source software for healthcare, research and fun.",
+  "hero_heading": "An indie software company making open-\u2060source software for {focus}.",
+  "hero_focus": "healthcare, research and fun",
   "projects_heading": "Products",
   "help_heading": "Help",
   "help_body": "Need help with one of our apps or sites? Email us.",

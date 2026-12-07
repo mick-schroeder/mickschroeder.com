@@ -7,6 +7,7 @@
     "title": "Citation Generator",
     "tagline": "Luanna agus leabharliostaí, go tapa",
     "description": "Greamaigh nasc, DOI nó ISBN agus faigh lua formáidithe, ansin tóg leabharliosta. Saor in aisce agus foinse oscailte.",
+    "brand": "cite",
     "icon": "icon-cite.png",
     "screenshot": "screenshot-cite.png",
     "links": [
@@ -31,6 +32,7 @@
     "title": "Potato Game",
     "tagline": "Puzal cumaisc emoji",
     "description": "Puzal cumaisc emoji bunaithe ar dhomhantarraingt do iPhone, iPad agus Mac.",
+    "brand": "potato",
     "icon": "icon-potatogame.png",
     "screenshot": "screenshot-potatogame.png",
     "links": [
@@ -58,7 +60,6 @@
     "tagline": "Faisnéis faoi ghanntanais drugaí",
     "description": "Aip shoghluaiste ilardáin a thug faisnéis do ghairmithe cúraim sláinte faoi ghanntanais drugaí.",
     "icon": "icon-rxshortages.png",
-    "screenshot": "screenshot-rxshortages.png",
     "links": [
       {
         "label": "Cód foinse",
@@ -74,7 +75,6 @@
     "tagline": "Téarmaí leighis do Word",
     "description": "Foclóir litrithe saor in aisce le téarmaí leighis do Microsoft Word agus Office.",
     "icon": "icon-spell.png",
-    "screenshot": "screenshot-spell.png",
     "links": [
       {
         "label": "Cód foinse",
@@ -91,6 +91,7 @@
     "title": "Shuffle Nuachta",
     "tagline": "Suíomh nuachta den scoth, go randamach",
     "description": "Cnaipe amháin a sheolann chuig suíomh randamach thú ó na foinsí nuachta is fearr agus is mó tionchar ar an ngréasán.",
+    "brand": "news",
     "icon": "icon-newsshuffle.png",
     "screenshot": "screenshot-newsshuffle.png",
     "links": [
@@ -115,6 +116,7 @@
     "title": "Best Pictures",
     "tagline": "Scannáin is fearr na bliana, rangaithe gach oíche",
     "description": "Na scannáin is fearr ón 12 mhí atá caite, rangaithe gach oíche ag criticeoir AI.",
+    "brand": "movies",
     "icon": "icon-movies.png",
     "screenshot": "screenshot-movies.png",
     "links": [

@@ -1,0 +1,40 @@
+---
+import { Picture } from "astro:assets"
+import { ArrowUpRight } from "lucide-react"
+import { resolveProjectAsset } from "@/lib/project-assets"
+import type { Project } from "@/data/projects"
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+const icon = resolveProjectAsset(project.icon)
+---
+
+<li class="flex items-start gap-3 py-4">
+  <Picture
+    src={icon}
+    alt=""
+    widths={[24, 48]}
+    sizes="24px"
+    formats={["avif", "webp"]}
+    class="size-6 object-contain"
+    pictureAttributes={{ class: "shrink-0" }}
+    loading="lazy"
+  />
+  <div class="flex min-w-0 flex-1 flex-col sm:flex-row sm:gap-3">
+    <h4 class="font-medium">{project.title}</h4>
+    <p class="text-muted-foreground">{project.tagline}</p>
+  </div>
+  {project.links.map((link) => (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${link.label}: ${project.title}`}
+      class="inline-flex shrink-0 items-center gap-1 font-medium hover:text-primary"
+    >
+      {link.label}
+      <ArrowUpRight className="size-4" aria-hidden="true" />
+    </a>
+  ))}
+</li>
