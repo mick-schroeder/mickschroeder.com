@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import Footer from "@/components/Footer.astro"
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro"
 import SiteNav from "@/components/SiteNav.astro"
+import { SiteTitle } from "@/components/site/site-title"
 import ProjectCard from "@/components/ProjectCard.astro"
 import type { Dictionary, Language } from "@/i18n/config"
 import type { Project } from "@/data/projects"
@@ -35,24 +36,18 @@ const heading =
 ---
 
 <div class="flex min-h-dvh flex-col">
-  <header class="flex items-center justify-end gap-4 px-4 py-3 sm:px-6">
+  <header class="flex min-h-13 items-center justify-end gap-4 px-4 py-1.5 sm:px-6">
     <SiteNav lang={lang} dict={dict} />
     <LanguageSwitcher lang={lang} dict={dict} />
   </header>
 
-  <section
-    class="px-4 pt-8 pb-6 sm:px-6 sm:pt-12"
-    aria-labelledby="intro-heading"
-  >
-    <h1
+  <section class="px-4 pb-6 sm:px-6" aria-labelledby="intro-heading">
+    <SiteTitle
       id="intro-heading"
-      class="font-heading text-[clamp(3.25rem,13vw,11rem)] leading-[0.82] font-extrabold tracking-[-0.055em]"
-    >
-      {dict.hero_greeting}
-    </h1>
-    <p class="mt-6 max-w-4xl text-xl font-medium text-balance text-muted-foreground sm:text-2xl">
-      {dict.hero_heading}
-    </p>
+      owner={null}
+      title={dict.hero_greeting}
+      description={dict.hero_heading}
+    />
   </section>
 
   <section

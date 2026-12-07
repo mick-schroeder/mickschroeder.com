@@ -168,9 +168,9 @@ const skipLabel = dict["skip_to_content"]
       </main>
     ) : (
       <>
-        <header class="flex items-center justify-end gap-4 px-4 py-3 sm:px-6">
+        <header class="flex min-h-13 items-center justify-end gap-4 px-4 py-1.5 sm:px-6">
           <SiteNav lang={lang} dict={dict} />
-          <LanguageSwitcher lang={lang} dict={dict} />
+          {indexable && <LanguageSwitcher lang={lang} dict={dict} />}
         </header>
 
         <main id="main-content" class="px-4 pb-8 sm:px-6">
