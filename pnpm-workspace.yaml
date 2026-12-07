@@ -1,5 +1,11 @@
+# Packages allowed to run install scripts; pnpm blocks the rest
 allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
   fsevents: false
+
+overrides:
+  # Security fix: wrangler still requests an older ws (GHSA-37g9-w4hg-h9qr).
+  # Remove once "pnpm audit" is clean without it.
+  ws@<8.23.0: ^8.23.0
