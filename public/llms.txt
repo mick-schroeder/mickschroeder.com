@@ -5,7 +5,6 @@
 ## Products
 
 - [Citation Generator](https://cite.mickschroeder.com): Paste a link, DOI or ISBN and get a formatted citation, then build a bibliography.
-- [Potato Game](https://potatogame.mickschroeder.com): A gravity-based emoji merging puzzle for iPhone, iPad and Mac.
 - [News Shuffle](https://news.mickschroeder.com): Sends you to a random site from the best news sources on the web.
 - [Best Pictures](https://movies.mickschroeder.com): The best movies of the past 12 months, ranked every night by an AI critic.
 - [RxShortages](https://github.com/mick-schroeder/RxShortages): An archived mobile app with drug shortage information for health care professionals.

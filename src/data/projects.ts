@@ -10,7 +10,7 @@ export type Project = {
   description: string
   group: string
   /** Its accent: --brand-… in global.css */
-  brand?: "news" | "movies" | "cite" | "potato"
+  brand?: "news" | "movies" | "cite"
   icon: string
   screenshot?: string
   links: ProjectLink[]

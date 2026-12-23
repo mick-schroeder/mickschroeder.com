@@ -1,7 +1,6 @@
 ---
 # The one privacy policy for every Mick Schroeder site and the Potato Game app;
-# the others link here. potatogame.mickschroeder.com/privacy-policy/, the address
-# on the App Store, redirects to #potato-game-app: keep that heading.
+# the others link here.
 # Kept to what the law and Google's AdSense terms require.
 updated: "2026-12-06"
 ---

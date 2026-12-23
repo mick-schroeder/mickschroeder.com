@@ -1,5 +1,5 @@
 // The language menu in the header. Each language is a link to this page in that
-// language. The same in mickschroeder.com and potatogame.mickschroeder.com.
+// language. The same in mickschroeder.com and cascade7.mickschroeder.com.
 import { IE, US } from "country-flag-icons/react/3x2"
 import { CheckIcon, LanguagesIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"

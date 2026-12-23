@@ -25,35 +25,6 @@
     "operatingSystem": "Web"
   },
   {
-    "slug": "https://potatogame.mickschroeder.com",
-    "homepage": "https://potatogame.mickschroeder.com",
-    "repo": "https://github.com/mick-schroeder/potatogame",
-    "language": "Swift",
-    "title": "Potato Game",
-    "tagline": "An emoji merging puzzle",
-    "description": "A gravity-based emoji merging puzzle for iPhone, iPad and Mac.",
-    "brand": "potato",
-    "icon": "icon-potatogame.png",
-    "screenshot": "screenshot-potatogame.png",
-    "links": [
-      {
-        "label": "Website",
-        "url": "https://potatogame.mickschroeder.com"
-      },
-      {
-        "label": "Source code",
-        "url": "https://github.com/mick-schroeder/potatogame"
-      },
-      {
-        "label": "App Store",
-        "url": "https://apps.apple.com/us/app/potato-game/id6477922776"
-      }
-    ],
-    "group": "Fun",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "iOS, iPadOS, macOS"
-  },
-  {
     "slug": "https://github.com/mick-schroeder/RxShortages",
     "repo": "https://github.com/mick-schroeder/RxShortages",
     "title": "RxShortages",
